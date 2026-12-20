@@ -1,0 +1,46 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/elements/Container.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import { posts } from "../data/portfolio";
+---
+
+<Layout
+    title="Posts"
+    description="LinkedIn posts & milestones from Rajat Karnani — building in public across AI, actuarial science, apps, and games."
+>
+    <Container variant={'xl'} class="gap-12">
+        <div class="text-center flex flex-col gap-3">
+            <Heading tagName="h1" tagSize="h1">Posts</Heading>
+            <Text variant={'md'}>Building in public · LinkedIn highlights &amp; milestones</Text>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto w-full">
+            {posts.map((post) => (
+                <article class="post-card border-2 border-base-900 p-6 flex flex-col justify-between gap-5 bg-base-100/55">
+                    <div class="flex flex-col gap-3">
+                        <span class="font-mono text-12 uppercase text-base-700 tracking-widest">{post.date}</span>
+                        <Heading tagName="h2" tagSize="h4" class="text-base-900 leading-tight">{post.title}</Heading>
+                        <Text variant={'sm'} class="text-base-800">{post.excerpt}</Text>
+                    </div>
+                    <div class="flex items-center justify-between flex-wrap gap-3 border-t border-base-900/20 pt-4">
+                        <div class="flex flex-wrap gap-2">
+                            {post.tags.map((tag) => (
+                                <span class="font-mono text-12 text-base-700">{tag}</span>
+                            ))}
+                        </div>
+                        <a
+                            href={post.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-mono text-12 font-semibold underline text-base-900 hover:text-base-700"
+                        >
+                            {post.ctaLabel || "Read on LinkedIn →"}
+                        </a>
+                    </div>
+                </article>
+            ))}
+        </div>
+    </Container>
+</Layout>

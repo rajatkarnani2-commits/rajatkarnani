@@ -1,0 +1,97 @@
+---
+// components
+import Container from "../elements/Container.astro";
+import Heading from "../elements/Heading.astro";
+import Text from "../elements/Text.astro";
+import Link from "../elements/Link.astro";
+import { profile } from "../../data/portfolio";
+
+const socials = [
+    { title: "LinkedIn", href: profile.linkedin },
+    { title: "GitHub", href: profile.github },
+    { title: "Instagram", href: profile.instagram },
+    { title: "Email", href: `mailto:${profile.email}` }
+];
+
+const navigation = [
+    { title: "Home", href: "/" },
+    { title: "Works", href: "/works" },
+    { title: "Certifications", href: "/certifications" },
+    { title: "About", href: "/about" },
+    { title: "Posts", href: "/posts" },
+    { title: "Resume", href: "/resume" },
+    { title: "Contact", href: "/contact" }
+];
+---
+
+<Container variant={'xl'} class="mt-28 pb-12 border-t-2 border-base-900/20 pt-12 gap-10 print:hidden">
+    <div class="flex flex-col gap-10 md:flex-row">
+        <div class="flex-1 md:text-left text-center flex flex-col gap-4">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900">Socials</Heading>
+            <ul class="flex flex-col gap-2">
+                {
+                    socials.map((social) => (
+                        <li>
+                            <Link
+                                variant={'nav'}
+                                href={social.href}
+                                newWindow={!social.href.startsWith('mailto:')}
+                            >
+                                {social.title}
+                            </Link>
+                        </li>
+                    ))
+                }
+            </ul>
+            <div class="pt-2">
+                <button
+                    type="button"
+                    data-copy-email={profile.email}
+                    class="font-mono text-12 border border-base-900/50 px-3 py-1.5 text-base-900 hover:bg-base-900 hover:text-base-100 cursor-pointer transition-colors"
+                >
+                    COPY EMAIL: {profile.email}
+                </button>
+            </div>
+        </div>
+        <div class="flex-1 md:text-right text-center flex flex-col gap-4">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900">Navigation</Heading>
+            <ul class="flex flex-col gap-2">
+                {
+                    navigation.map((navLink) => (
+                        <li><Link variant={'nav'} href={navLink.href}>{navLink.title}</Link></li>
+                    ))
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-base-900/15 pt-6 text-center sm:text-left">
+        <Text variant={'sm'} class="text-base-900">Rajat Karnani © 2026 · Kolkata, India</Text>
+        <div class="flex items-center gap-2 font-mono text-12 uppercase tracking-widest text-base-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-base-900 animate-pulse"></span>
+            <span>KOLKATA_IN · <span id="rk-ist-clock">--:--:-- IST</span></span>
+        </div>
+    </div>
+</Container>
+
+<script>
+    function updateIstClock() {
+        const el = document.getElementById('rk-ist-clock');
+        if (!el) return;
+        const formatted = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+        }).format(new Date());
+        el.textContent = `${formatted} IST`;
+    }
+
+    document.addEventListener('astro:page-load', () => {
+        updateIstClock();
+        const win = window as any;
+        if (!win.__rkClockInterval) {
+            win.__rkClockInterval = window.setInterval(updateIstClock, 1000);
+        }
+    });
+</script>

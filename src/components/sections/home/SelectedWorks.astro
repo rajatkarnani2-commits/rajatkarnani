@@ -1,0 +1,33 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Work from "../../elements/Work.astro";
+import Link from "../../elements/Link.astro";
+
+// content collections
+import { getCollection } from "astro:content";
+const works = await getCollection("works", ({ data }) => !data.isDraft);
+const featuredWorks = works
+    .filter((work) => work.data.isFeatured)
+    .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Container variant={'lg'} class="items-center">
+    <Heading tagName="h2" tagSize="h2" class="text-center">
+        Featured Works
+    </Heading>
+    <div class="grid lg:grid-cols-2 grid-cols-1 gap-x-12 lg:gap-x-16 xl:gap-x-24 gap-y-20 w-full">
+        {featuredWorks.map((work, idx) => (
+            <Work
+                slug={work.data.slug}
+                title={work.data.title}
+                client={work.data.client}
+                category={work.data.category}
+                period={work.data.period}
+                indexLabel={String(idx + 1).padStart(2, '0')}
+            />
+        ))}
+    </div>
+    <Link variant={'button'} href="/works">View All 18 Works</Link>
+</Container>

@@ -1,0 +1,235 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import { Image } from "astro:assets";
+import rajatResume from "../assets/images/rajat-resume.jpg";
+import { profile, experience, education, skillGroups, certifications } from "../data/portfolio";
+import { getCollection } from "astro:content";
+
+const featuredWorks = (await getCollection("works", ({ data }) => !data.isDraft && data.isFeatured))
+    .sort((a, b) => a.data.order - b.data.order);
+
+const topCerts = certifications.slice(0, 10);
+---
+
+<Layout
+    title="Resume"
+    description="Printable one-page resume for Rajat Karnani — auto-synced from portfolio data."
+>
+    <section class="w-full max-w-4xl mx-auto flex flex-col gap-6 px-1">
+        <!-- Controls (hidden in print PDF) -->
+        <div class="flex flex-wrap items-center justify-between gap-4 print:hidden">
+            <div class="flex flex-col gap-1">
+                <Heading tagName="h1" tagSize="h2" class="leading-none">Resume</Heading>
+                <Text variant={'xsm'} class="text-base-700 uppercase tracking-widest">
+                    Auto-synced from portfolio · Dec 2026
+                </Text>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a
+                    href="/Rajat-Karnani-Resume.pdf"
+                    download="Rajat-Karnani-Resume.pdf"
+                    class="font-grunge px-6 py-2.5 border-2 border-base-900 bg-base-900 text-base-100 hover:bg-transparent hover:text-base-900 text-24 uppercase tracking-wider leading-none transition-colors"
+                >
+                    Download PDF ↓
+                </a>
+                <a
+                    href="/about/"
+                    class="font-grunge px-6 py-2.5 border-2 border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 text-24 uppercase tracking-wider leading-none transition-colors"
+                >
+                    ← About
+                </a>
+            </div>
+        </div>
+
+        <!-- Crisp Printable A4 Sheet -->
+        <article
+            id="resume-sheet"
+            data-no-type
+            class="bg-white text-neutral-900 border-2 border-base-900 p-7 sm:p-10 md:p-12 flex flex-col gap-7 font-mono shadow-[0_18px_60px_rgba(0,0,0,0.5)] print:shadow-none print:border-0 print:p-0"
+        >
+            <!-- Header -->
+            <header class="border-b-2 border-neutral-900 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div class="flex items-center gap-4 sm:gap-5">
+                    <div class="p-1 border-2 border-neutral-900 bg-white shrink-0">
+                        <Image
+                            src={rajatResume}
+                            alt="Rajat Karnani"
+                            class="w-20 h-20 sm:w-24 sm:h-24 object-cover object-top block bg-white"
+                            loading="eager"
+                        />
+                    </div>
+                    <div>
+                        <h2 class="font-grunge text-48 sm:text-64 leading-none tracking-wider text-neutral-900 uppercase">
+                            {profile.name}
+                        </h2>
+                        <p class="text-12 uppercase tracking-widest text-neutral-700 mt-1.5 leading-snug">
+                            AI &amp; Technology Builder · Data &amp; Analytics Explorer · Digital Creator
+                        </p>
+                    </div>
+                </div>
+                <div class="text-12 text-neutral-700 sm:text-right flex flex-col gap-0.5 leading-snug shrink-0">
+                    <span>{profile.location}</span>
+                    <a href={`mailto:${profile.email}`} class="underline text-neutral-900">{profile.email}</a>
+                    <span>linkedin.com/in/rajat-karnani-056569359</span>
+                    <span>github.com/rajatkarnani2-commits</span>
+                </div>
+            </header>
+
+            <!-- Summary -->
+            <section class="flex flex-col gap-2">
+                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Profile</h3>
+                <p class="text-12 leading-relaxed text-neutral-800">
+                    B.Com (Hons) student at The Bhawanipur Education Society College (2025–2029) and IAI Student Member (ACET: 71) who builds software products, data workflows, and digital media by combining analytical rigor with 150+ AI tools. Shipped 18 web apps, Android APKs, PWAs, games, and design projects; backed by 37 certifications and 50 LinkedIn-verified skills. Open to AI development, web/mobile, data &amp; market research internships and collaborations (not currently seeking actuarial roles).
+                </p>
+            </section>
+
+            <!-- Experience -->
+            <section class="flex flex-col gap-3">
+                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Experience</h3>
+                {experience.map((exp) => (
+                    <div class="flex flex-col gap-1">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <span class="text-12 font-bold text-neutral-900">{exp.title} — {exp.place}</span>
+                            <span class="text-12 text-neutral-600">{exp.period}</span>
+                        </div>
+                        <p class="text-12 leading-relaxed text-neutral-800">{exp.text}</p>
+                    </div>
+                ))}
+            </section>
+
+            <!-- Featured Projects -->
+            <section class="flex flex-col gap-3">
+                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Selected Projects (18 Total)</h3>
+                <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                    {featuredWorks.map((w) => (
+                        <div class="flex flex-col gap-0.5">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-12 font-bold text-neutral-900">{w.data.title}</span>
+                                <span class="text-12 text-neutral-600 shrink-0">{w.data.period}</span>
+                            </div>
+                            <p class="text-12 text-neutral-700 leading-snug">{w.data.services}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="flex flex-col gap-3">
+                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Education</h3>
+                {education.map((edu) => (
+                    <div class="flex flex-col gap-0.5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <span class="text-12 font-bold text-neutral-900">{edu.title}</span>
+                            <span class="text-12 text-neutral-600">{edu.period}</span>
+                        </div>
+                        <span class="text-12 text-neutral-700">{edu.place}</span>
+                    </div>
+                ))}
+            </section>
+
+            <!-- Skills -->
+            <section class="flex flex-col gap-2">
+                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Core Skills (50 LinkedIn-Verified)</h3>
+                <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-12 leading-snug text-neutral-800">
+                    {skillGroups.map((g) => (
+                        <p><strong class="text-neutral-900">{g.label}:</strong> {g.skills.slice(0, 6).join(', ')}</p>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="flex flex-col gap-2">
+                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Highlights — Certifications ({certifications.length} Total)</h3>
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-12 text-neutral-800 list-disc list-inside">
+                    {topCerts.map((c) => (
+                        <li class="leading-snug">{c.name} ({c.issuer}, {c.date})</li>
+                    ))}
+                </ul>
+            </section>
+        </article>
+    </section>
+</Layout>
+
+<style>
+    @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+    }
+    @media print {
+        :global(html),
+        :global(body) {
+            background: #ffffff !important;
+            background-image: none !important;
+            color: #171717 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        :global(nav),
+        :global(footer),
+        :global(.noise-\[67\,22\,25\]),
+        :global(#rk-neural-canvas),
+        :global(#rk-cli-fab),
+        :global(#rk-cli-overlay),
+        :global(#rk-sfx-toggle),
+        :global(#rk-toast),
+        :global(.rk-cursor),
+        :global(#rk-boot),
+        :global(.print\:hidden) {
+            display: none !important;
+        }
+        :global(main),
+        :global(body > div) {
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 0 !important;
+        }
+        :global([data-reveal]) {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        #resume-sheet {
+            border: 0 !important;
+            box-shadow: none !important;
+            padding: 2mm !important;
+            gap: 10px !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+        #resume-sheet header {
+            padding-bottom: 10px !important;
+            flex-direction: row !important;
+            align-items: center !important;
+        }
+        #resume-sheet header img {
+            width: 68px !important;
+            height: 68px !important;
+        }
+        #resume-sheet header h2 {
+            font-size: 36px !important;
+            line-height: 0.95 !important;
+        }
+        #resume-sheet section {
+            gap: 4px !important;
+            break-inside: avoid;
+        }
+        #resume-sheet p,
+        #resume-sheet span,
+        #resume-sheet li,
+        #resume-sheet a {
+            font-size: 9.2px !important;
+            line-height: 1.38 !important;
+        }
+        #resume-sheet h3 {
+            font-size: 9.5px !important;
+            padding-bottom: 2px !important;
+            margin-bottom: 1px !important;
+        }
+        #resume-sheet .grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 5px 16px !important;
+        }
+    }
+</style>

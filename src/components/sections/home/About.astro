@@ -1,0 +1,35 @@
+---
+// components
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import Container from "../../elements/Container.astro";
+import Link from "../../elements/Link.astro";
+import ImageContainer from "../../elements/ImageContainer.astro";
+
+// assets
+import rajatHero from "../../../assets/images/rajat-hero.jpg";
+---
+
+<Container variant={'xl'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">About</Heading>
+    <div class="flex lg:flex-row lg:gap-16 gap-10 flex-col items-center">
+        <div class="flex flex-col items-start gap-6 text-base-900 lg:flex-1">
+            <Text variant={'xl'}>
+                Numbers, code, and creativity — built by persistent curiosity.
+            </Text>
+            <Text variant={'sm'}>
+                I'm a student member of the Institute of Actuaries of India (IAI), having cleared ACET with a score of 71, while pursuing B.Com (Hons) at The Bhawanipur Education Society College (2025–2029).
+            </Text>
+            <Text variant={'sm'}>
+                After exploring 150+ AI tools and shipping 18 web apps, mobile games, APKs, and digital art projects — including ActuArena, SplitSnap, and the Varsha Impex wholesale platform — I completed an HR &amp; Operations internship at Actuators Educational Institute focused on B2B market mapping and contact discovery.
+            </Text>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <Link variant={'button'} href="/about">More About Me</Link>
+                <Link variant={'button'} href="/certifications">37 Certifications</Link>
+            </div>
+        </div>
+        <div class="w-full max-w-[420px] lg:h-[500px] h-[420px] lg:flex-1">
+            <ImageContainer src={rajatHero} alt="Rajat Karnani portrait" />
+        </div>
+    </div>
+</Container>

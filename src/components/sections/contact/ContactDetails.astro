@@ -1,0 +1,82 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import ContactItem from "./ContactItem.astro";
+import { profile } from "../../../data/portfolio";
+---
+<Container variant={'md'} class="gap-12">
+    <div class="grid md:grid-cols-2 gap-6 text-base-900">
+        <button
+            type="button"
+            data-copy-email={profile.email}
+            class="block text-left hover:opacity-85 transition-opacity cursor-pointer"
+            title="Click to copy email"
+        >
+            <ContactItem title="Email (Click to Copy)" contact={profile.email} />
+        </button>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="block hover:opacity-85 transition-opacity">
+            <ContactItem title="LinkedIn" contact="linkedin.com/in/rajat-karnani-056569359" />
+        </a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="block hover:opacity-85 transition-opacity">
+            <ContactItem title="GitHub" contact="github.com/rajatkarnani2-commits" />
+        </a>
+        <ContactItem title="Location" contact={profile.location} />
+    </div>
+
+    <form id="contact-form" class="border-3 border-base-900 p-6 md:p-8 flex flex-col gap-5 bg-base-100/50">
+        <div class="grid md:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-2">
+                <label for="fname" class="font-mono text-12 uppercase tracking-widest text-base-800">Name</label>
+                <input id="fname" type="text" required placeholder="Your name" class="bg-transparent border-2 border-base-900/60 focus:border-base-900 px-4 py-3 font-mono text-16 text-base-900 outline-none placeholder:text-base-600" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="femail" class="font-mono text-12 uppercase tracking-widest text-base-800">Email</label>
+                <input id="femail" type="email" required placeholder="you@email.com" class="bg-transparent border-2 border-base-900/60 focus:border-base-900 px-4 py-3 font-mono text-16 text-base-900 outline-none placeholder:text-base-600" />
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label for="ftype" class="font-mono text-12 uppercase tracking-widest text-base-800">Project / Inquiry Type</label>
+            <select id="ftype" class="bg-base-100 border-2 border-base-900/60 focus:border-base-900 px-4 py-3 font-mono text-16 text-base-900 outline-none cursor-pointer">
+                <option value="General Inquiry">Select...</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Mobile App">Mobile App</option>
+                <option value="Game Development">Game Development</option>
+                <option value="AI Integration">AI Integration</option>
+                <option value="Data & Analytics">Data &amp; Analytics</option>
+                <option value="Market Research & Operations">Market Research &amp; Operations</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label for="fmsg" class="font-mono text-12 uppercase tracking-widest text-base-800">Message</label>
+            <textarea id="fmsg" rows="5" required placeholder="Tell me about your project, role, or idea..." class="bg-transparent border-2 border-base-900/60 focus:border-base-900 px-4 py-3 font-mono text-16 text-base-900 outline-none placeholder:text-base-600 resize-y"></textarea>
+        </div>
+        <button type="submit" class="font-grunge px-8 py-3 border-2 border-base-900 bg-base-900 text-base-100 hover:bg-transparent hover:text-base-900 text-24 uppercase tracking-wide cursor-pointer transition-colors">
+            Send Message
+        </button>
+        <p id="form-success" class="hidden font-mono text-12 text-base-900 border border-base-900 p-3 text-center">
+            Opening your email client with the message pre-filled — thanks for reaching out!
+        </p>
+    </form>
+</Container>
+
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const form = document.getElementById('contact-form') as HTMLFormElement | null;
+        if (!form || form.getAttribute('data-bound') === 'true') return;
+        form.setAttribute('data-bound', 'true');
+        const success = document.getElementById('form-success');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = (document.getElementById('fname') as HTMLInputElement).value.trim();
+            const email = (document.getElementById('femail') as HTMLInputElement).value.trim();
+            const type = (document.getElementById('ftype') as HTMLSelectElement).value || 'General';
+            const msg = (document.getElementById('fmsg') as HTMLTextAreaElement).value.trim();
+            if (!name || !email || !msg) return;
+            const subject = encodeURIComponent(`Portfolio Inquiry: ${type}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nType: ${type}\n\n${msg}`);
+            window.location.href = `mailto:rajatkarnani2@gmail.com?subject=${subject}&body=${body}`;
+            success?.classList.remove('hidden');
+        });
+    });
+</script>

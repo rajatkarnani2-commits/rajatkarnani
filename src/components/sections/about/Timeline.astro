@@ -1,0 +1,78 @@
+---
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+
+const milestones = [
+    {
+        date: "Aug 2021",
+        tag: "ORIGIN",
+        title: "First Digital Piece — Old Kolkata",
+        desc: "Kicked off the creative journey with a Canva heritage illustration celebrating Howrah Bridge, Victoria Memorial, and Kolkata's iconic culture."
+    },
+    {
+        date: "2023",
+        tag: "FOUNDATIONS",
+        title: "Digital Art & NSE Level 2",
+        desc: "Released 'Unmasking the Climate Crisis' on Ibis Paint X with a pen tablet, represented Birla High School at Xuberance '23 & Chrysalis '23, and earned NSE Financial Markets Level 2."
+    },
+    {
+        date: "Jan 2025",
+        tag: "GRADUATION",
+        title: "Completed Birla High School",
+        desc: "13 years spanning Art ACMD (Grades 6–12), 3 years in the Robotics Club, Inter-House Elocution, football, and cricket."
+    },
+    {
+        date: "May – Aug 2025",
+        tag: "MILESTONE",
+        title: "NSE Level 4 · ACET (71) · BESC",
+        desc: "Earned NSE Financial Markets Level 4, cleared the IAI ACET exam with a score of 71, and began B.Com (Hons) at The Bhawanipur Education Society College (Art In Me Collective)."
+    },
+    {
+        date: "Apr 2026 – Now",
+        tag: "ONGOING",
+        title: "37+ Certifications & First Product Wave",
+        desc: "Continuously earning credentials across AWS Prompt Engineering, Google Analytics & Gemini, Anthropic, Microsoft (9), Cisco, Hugging Face, Deloitte, Tata & Accenture. Shipped Varsha Impex, Reflex RGB, MathDash, Track-It, Neon Nexus & Z-Grid."
+    },
+    {
+        date: "Jul – Aug 2026",
+        tag: "EXPERIENCE",
+        title: "HR & Operations Intern — Actuators",
+        desc: "Executed B2B market mapping, Boolean contact discovery, and data mining at Actuators Educational Institute; built structured Excel lead databases tracking live hiring signals."
+    },
+    {
+        date: "Nov – Dec 2026",
+        tag: "NOW",
+        title: "ActuArena · SplitSnap · Strike It",
+        desc: "Shipped ActuArena (IAI/IFoA mock arena), SplitSnap (integer-paise expense & route splitter), and Strike It (online multiplayer game) — now at 18 projects, 150+ AI tools, 37 certs & 50 skills."
+    }
+];
+---
+
+<Container variant={'md'} class="gap-12">
+    <div class="text-center flex flex-col gap-3">
+        <Text variant={'xsm'} class="text-base-700 uppercase tracking-[0.25em]">
+            [ LOG // 2021 → 2026 ]
+        </Text>
+        <Heading tagName="h2" tagSize="h2">Build Log</Heading>
+    </div>
+
+    <div class="relative border-l-2 border-base-900/40 pl-7 sm:pl-10 flex flex-col gap-10 ml-2">
+        {milestones.map((m) => (
+            <div data-reveal-item class="relative flex flex-col gap-2">
+                <span
+                    aria-hidden="true"
+                    class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 bg-base-900 border-2 border-base-100"
+                ></span>
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="font-mono text-12 uppercase tracking-widest text-base-700">{m.date}</span>
+                    <span class="font-mono text-12 uppercase tracking-widest bg-base-900 text-base-100 px-2 py-0.5 leading-none">
+                        {m.tag}
+                    </span>
+                </div>
+                <Heading tagName="h3" tagSize="h5" class="tracking-wider">{m.title}</Heading>
+                <Text variant={'xsm'} class="text-base-800">{m.desc}</Text>
+            </div>
+        ))}
+    </div>
+</Container>

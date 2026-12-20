@@ -1,0 +1,66 @@
+---
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+
+const steps = [
+    {
+        num: "01",
+        tag: "INPUT",
+        title: "Problem & Spec",
+        desc: "Define real user friction, edge cases, constraints, and clear success criteria before generating a single line."
+    },
+    {
+        num: "02",
+        tag: "ORCHESTRATE",
+        title: "Prompt & Architecture",
+        desc: "Pick the right stack and AI model, break features into clean prompts, and structure data & UI states cleanly."
+    },
+    {
+        num: "03",
+        tag: "VERIFY",
+        title: "Iterate & Stress-Test",
+        desc: "Test live on laptop & Android, fix edge cases ruthlessly, and polish typography, speed, and usability."
+    },
+    {
+        num: "04",
+        tag: "DEPLOY",
+        title: "Ship Live",
+        desc: "Publish production web apps, PWAs, Cloudflare builds, and downloadable Android APKs — real software people use."
+    }
+];
+---
+
+<Container variant={'xl'} class="gap-12">
+    <div class="text-center flex flex-col gap-3">
+        <Text variant={'xsm'} class="text-base-700 uppercase tracking-[0.25em]">
+            [ METHOD // AI-ASSISTED DEVELOPMENT ]
+        </Text>
+        <Heading tagName="h2" tagSize="h2">Build Pipeline</Heading>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {steps.map((step, i) => (
+            <div
+                data-reveal-item
+                data-tilt
+                class="group relative border-2 border-base-900/75 bg-base-100/55 backdrop-blur-sm p-6 flex flex-col gap-4 transition-all duration-300 hover:border-base-900 hover:bg-base-200/70 overflow-hidden"
+            >
+                <div class="flex items-center justify-between border-b border-base-900/25 pb-3">
+                    <span class="font-grunge text-40 text-base-900 leading-none tracking-wider">{step.num}</span>
+                    <span class="font-mono text-12 uppercase text-base-700 tracking-widest">{step.tag}</span>
+                </div>
+                <Heading tagName="h3" tagSize="h5" class="tracking-wider">{step.title}</Heading>
+                <Text variant={'xsm'} class="text-base-800">{step.desc}</Text>
+                {i < steps.length - 1 && (
+                    <span
+                        aria-hidden="true"
+                        class="hidden lg:flex items-center justify-center absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-6 h-6 bg-base-100 border border-base-900 font-mono text-12 text-base-900"
+                    >
+                        →
+                    </span>
+                )}
+            </div>
+        ))}
+    </div>
+</Container>

@@ -1,0 +1,143 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/elements/Container.astro";
+import Heading from "../components/elements/Heading.astro";
+import Text from "../components/elements/Text.astro";
+import { certifications, certDomains } from "../data/portfolio";
+
+const countByDomain: Record<string, number> = { all: certifications.length };
+for (const c of certifications) {
+    countByDomain[c.domain] = (countByDomain[c.domain] || 0) + 1;
+}
+---
+
+<Layout
+    title="Certifications"
+    description="37 verified certifications across AI & ML, Microsoft, Data & Analytics, Consulting, Finance & Actuarial, and Prompt Engineering."
+>
+    <Container variant={'xl'} class="gap-10">
+        <div class="text-center flex flex-col gap-3">
+            <Heading tagName="h1" tagSize="h1">Certifications</Heading>
+            <Text variant={'md'}>{certifications.length} credentials across 6 domains · synced with LinkedIn (Dec 2026)</Text>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {certDomains.filter((d) => d.id !== "all").map((d) => (
+                <div class="border-2 border-base-900 p-4 text-center bg-base-100/50">
+                    <div class="font-grunge text-48 text-base-900 leading-none">{countByDomain[d.id] || 0}</div>
+                    <div class="font-mono text-12 uppercase text-base-700 mt-2">{d.label}</div>
+                </div>
+            ))}
+        </div>
+
+        <!-- Instant live search bar -->
+        <div class="w-full max-w-xl mx-auto">
+            <input
+                id="cert-search"
+                type="search"
+                placeholder="Search credentials... (e.g. AWS, Google, Microsoft, Forage, NSE)"
+                class="w-full bg-base-100/70 backdrop-blur-sm border-2 border-base-900/60 focus:border-base-900 px-5 py-3 font-mono text-sm text-base-900 outline-none placeholder:text-base-600"
+            />
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3" id="cert-filters">
+            {certDomains.map((d, idx) => (
+                <button
+                    type="button"
+                    data-domain={d.id}
+                    class:list={[
+                        "font-grunge px-5 py-2 border-2 border-base-900 text-20 sm:text-24 uppercase tracking-wider leading-none whitespace-nowrap cursor-pointer transition-colors",
+                        idx === 0 ? "bg-base-900 text-base-100" : "bg-transparent text-base-900 hover:bg-base-900 hover:text-base-100"
+                    ]}
+                >
+                    {d.label} ({countByDomain[d.id] || 0})
+                </button>
+            ))}
+        </div>
+
+        <p id="cert-empty" class="hidden text-center font-mono text-sm text-base-700 py-8">
+            No matching certifications found. Try another keyword.
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="cert-grid">
+            {certifications.map((cert) => (
+                <div
+                    class="cert-card border-2 border-base-900/80 p-5 flex flex-col justify-between gap-4 bg-base-100/60 hover:border-base-900 transition-colors"
+                    data-domain={cert.domain}
+                    data-search={`${cert.name} ${cert.issuer} ${cert.date} ${cert.license}`.toLowerCase()}
+                >
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="font-mono text-12 uppercase text-base-700 tracking-wider">{cert.issuer}</span>
+                            {cert.isNew && (
+                                <span class="font-mono text-12 bg-base-900 text-base-100 px-2 py-0.5 uppercase font-bold shrink-0">
+                                    New
+                                </span>
+                            )}
+                        </div>
+                        <Heading tagName="h3" tagSize="h5" class="text-base-900 leading-snug">{cert.name}</Heading>
+                    </div>
+                    <div class="flex flex-col gap-2 border-t border-base-900/20 pt-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-12 text-base-700">{cert.date}</span>
+                            {cert.url && (
+                                <a
+                                    href={cert.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="font-mono text-12 underline text-base-900 hover:text-base-700 shrink-0"
+                                >
+                                    Verify →
+                                </a>
+                            )}
+                        </div>
+                        {cert.license && (
+                            <span class="font-mono text-12 text-base-600 break-all">ID: {cert.license}</span>
+                        )}
+                    </div>
+                </div>
+            ))}
+        </div>
+    </Container>
+</Layout>
+
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const container = document.getElementById('cert-filters');
+        if (!container || container.getAttribute('data-bound') === 'true') return;
+        container.setAttribute('data-bound', 'true');
+        const buttons = container.querySelectorAll<HTMLButtonElement>('button');
+        const searchInput = document.getElementById('cert-search') as HTMLInputElement | null;
+        const cards = document.querySelectorAll<HTMLElement>('#cert-grid .cert-card');
+        const empty = document.getElementById('cert-empty');
+        let activeDomain = 'all';
+
+        function applyFilters() {
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            let visible = 0;
+            cards.forEach((card) => {
+                const domainMatch = activeDomain === 'all' || card.dataset.domain === activeDomain;
+                const textMatch = !q || (card.dataset.search || '').includes(q);
+                const show = domainMatch && textMatch;
+                card.classList.toggle('hidden', !show);
+                if (show) visible++;
+            });
+            empty?.classList.toggle('hidden', visible > 0);
+        }
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeDomain = btn.dataset.domain || 'all';
+                buttons.forEach((b) => {
+                    b.classList.remove('bg-base-900', 'text-base-100');
+                    b.classList.add('bg-transparent', 'text-base-900');
+                });
+                btn.classList.add('bg-base-900', 'text-base-100');
+                btn.classList.remove('bg-transparent', 'text-base-900');
+                applyFilters();
+            });
+        });
+
+        searchInput?.addEventListener('input', applyFilters);
+    });
+</script>

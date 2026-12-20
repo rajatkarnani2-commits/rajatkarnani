@@ -1,0 +1,68 @@
+---
+// components
+import Text from "../../elements/Text.astro"
+import Heading from "../../elements/Heading.astro"
+import ImageContainer from "../../elements/ImageContainer.astro"
+import Link from "../../elements/Link.astro"
+import { profile } from "../../../data/portfolio"
+
+// assets
+import rajatHero from "../../../assets/images/rajat-hero.jpg";
+---
+
+<section class="w-full m-auto xl:max-w-8/10 flex flex-col gap-10 lg:gap-14">
+    <!-- Above-the-fold centerpiece: Name + Buttons + complete uncropped Photo -->
+    <div class="flex md:flex-row flex-col gap-6 lg:gap-12 items-center justify-between pt-2">
+        <div class="flex-1 min-w-0 flex flex-col justify-center items-start gap-5 md:gap-7 w-full">
+            <Heading tagName="h1" tagSize="h1" class="leading-[0.9] tracking-wider">
+                Rajat<br />Karnani
+            </Heading>
+            <div class="flex flex-wrap gap-3">
+                <Link variant={'button'} href="/works">Explore 18 Projects</Link>
+                <Link variant={'button'} href="/resume/">Resume PDF</Link>
+                <Link variant={'button'} href="/contact">Let's Connect</Link>
+            </div>
+        </div>
+        <div class="w-full max-w-[300px] sm:max-w-[330px] md:w-[320px] lg:w-[360px] h-[340px] sm:h-[370px] md:h-[min(calc(100svh-120px),440px)] shrink-0 mx-auto md:mx-0">
+            <ImageContainer src={rajatHero} alt="Rajat Karnani portrait" />
+        </div>
+    </div>
+
+    <!-- Statement strip right below the hero centerpiece so eyes catch it right on scroll -->
+    <div
+        data-reveal-item
+        class="border-y-2 border-base-900/25 py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+    >
+        <Text variant={'xl'} class="text-base-900 lg:max-w-[65%] w-full tracking-wide leading-snug">
+            Aspiring actuary &amp; AI builder crafting apps, games, and data-driven platforms from Kolkata, India.<span class="inline-block w-3 h-7 sm:h-8 bg-base-900 ml-1.5 align-middle cli-cursor" aria-hidden="true"></span>
+        </Text>
+        <div class="border-2 border-base-900/70 bg-base-100/50 px-5 py-3 shrink-0 self-start lg:self-center flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-base-900 animate-pulse shrink-0"></span>
+            <Text variant={'xsm'} class="text-base-900 uppercase tracking-widest sm:whitespace-nowrap">
+                SYS.ONLINE · KOLKATA_IN · ACET 71 · 150+ AI TOOLS
+            </Text>
+        </div>
+    </div>
+
+    <!-- Full-width stats row: generous spacing + smooth count-up animation -->
+    <div data-reveal-item class="grid grid-cols-2 md:grid-cols-4 gap-x-8 sm:gap-x-12 gap-y-8 w-full pt-2">
+        {profile.stats.map((s) => {
+            const num = s.value.replace(/[^0-9]/g, '');
+            const suffix = s.value.replace(/[0-9]/g, '');
+            return (
+                <div class="flex flex-col gap-2 min-w-0">
+                    <span
+                        data-count-to={num}
+                        data-count-suffix={suffix}
+                        class="font-grunge text-48 sm:text-64 text-base-900 leading-none tracking-wider whitespace-nowrap tabular-nums"
+                    >
+                        {s.value}
+                    </span>
+                    <span class="font-mono text-12 uppercase text-base-700 tracking-wider leading-snug">
+                        {s.label}
+                    </span>
+                </div>
+            );
+        })}
+    </div>
+</section>

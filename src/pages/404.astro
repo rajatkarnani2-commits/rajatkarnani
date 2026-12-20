@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Heading from "../components/elements/Heading.astro";
+import Container from "../components/elements/Container.astro";
+import Text from "../components/elements/Text.astro";
+import Link from "../components/elements/Link.astro";
+---
+
+<Layout
+    title="404 Not Found"
+    description="Page not found on Rajat Karnani's portfolio."
+>
+    <Container variant={'xl'} class="text-center items-center py-20 gap-6">
+        <Heading tagName="h1" tagSize="h1">404</Heading>
+        <Text variant={'xl'} class="text-base-900">This track doesn't exist.</Text>
+        <Link variant={'button'} href="/">Back Home</Link>
+    </Container>
+</Layout>

@@ -1,0 +1,118 @@
+---
+// layout
+import Layout from "../../layouts/Layout.astro";
+
+// components
+import Heading from "../../components/elements/Heading.astro";
+import Container from "../../components/elements/Container.astro";
+import Text from "../../components/elements/Text.astro";
+import Work from "../../components/elements/Work.astro";
+
+// content
+import { getCollection } from "astro:content";
+const works = (await getCollection("works", ({ data }) => !data.isDraft))
+    .sort((a, b) => a.data.order - b.data.order);
+
+const categories = ["All", "Web App", "Mobile App", "Game Dev", "AI Content", "Design"];
+---
+
+<Layout
+    title="Works"
+    description="18 projects built by Rajat Karnani — web apps, Android APKs, games, AI content, and digital art."
+>
+    <Container variant={'xl'} class="gap-10">
+        <div class="text-center flex flex-col gap-3">
+            <Heading tagName="h1" tagSize="h1">Works</Heading>
+            <Text variant={'md'}>18 projects built with curiosity &amp; AI-assisted iteration</Text>
+        </div>
+
+        <!-- Instant live search bar -->
+        <div class="w-full max-w-xl mx-auto">
+            <input
+                id="work-search"
+                type="search"
+                placeholder="Search projects... (e.g. ActuArena, PWA, APK, Game)"
+                class="w-full bg-base-100/70 backdrop-blur-sm border-2 border-base-900/60 focus:border-base-900 px-5 py-3 font-mono text-sm text-base-900 outline-none placeholder:text-base-600"
+            />
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3" id="work-filters">
+            {categories.map((cat, idx) => (
+                <button
+                    type="button"
+                    data-filter={cat}
+                    class:list={[
+                        "font-grunge px-5 py-2 border-2 border-base-900 text-20 sm:text-24 uppercase tracking-wider leading-none whitespace-nowrap cursor-pointer transition-colors",
+                        idx === 0 ? "bg-base-900 text-base-100" : "bg-transparent text-base-900 hover:bg-base-900 hover:text-base-100"
+                    ]}
+                >
+                    {cat}
+                </button>
+            ))}
+        </div>
+
+        <p id="work-empty" class="hidden text-center font-mono text-sm text-base-700 py-8">
+            No matching projects found. Try another keyword or filter.
+        </p>
+
+        <div class="grid lg:grid-cols-2 grid-cols-1 gap-x-12 lg:gap-x-16 xl:gap-x-24 gap-y-20 w-full max-w-5xl mx-auto" id="works-grid">
+            {works.map((work, idx) => (
+                <div
+                    class="work-item flex justify-center"
+                    data-category={work.data.category}
+                    data-search={`${work.data.title} ${work.data.client} ${work.data.category} ${work.data.services} ${work.data.tags.join(' ')} ${work.data.period}`.toLowerCase()}
+                >
+                    <Work
+                        slug={work.data.slug}
+                        title={work.data.title}
+                        client={work.data.client}
+                        category={work.data.category}
+                        period={work.data.period}
+                        indexLabel={String(idx + 1).padStart(2, '0')}
+                    />
+                </div>
+            ))}
+        </div>
+    </Container>
+</Layout>
+
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const container = document.getElementById('work-filters');
+        if (!container || container.getAttribute('data-bound') === 'true') return;
+        container.setAttribute('data-bound', 'true');
+        const buttons = container.querySelectorAll<HTMLButtonElement>('button');
+        const searchInput = document.getElementById('work-search') as HTMLInputElement | null;
+        const items = document.querySelectorAll<HTMLElement>('#works-grid .work-item');
+        const empty = document.getElementById('work-empty');
+        let activeFilter = 'All';
+
+        function applyFilters() {
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            let visible = 0;
+            items.forEach((item) => {
+                const catMatch = activeFilter === 'All' || item.dataset.category === activeFilter;
+                const textMatch = !q || (item.dataset.search || '').includes(q);
+                const show = catMatch && textMatch;
+                item.classList.toggle('hidden', !show);
+                if (show) visible++;
+            });
+            empty?.classList.toggle('hidden', visible > 0);
+        }
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.dataset.filter || 'All';
+                buttons.forEach((b) => {
+                    b.classList.remove('bg-base-900', 'text-base-100');
+                    b.classList.add('bg-transparent', 'text-base-900');
+                });
+                btn.classList.add('bg-base-900', 'text-base-100');
+                btn.classList.remove('bg-transparent', 'text-base-900');
+                applyFilters();
+            });
+        });
+
+        searchInput?.addEventListener('input', applyFilters);
+    });
+</script>

@@ -1,0 +1,26 @@
+---
+// layout
+import Layout from '../layouts/Layout.astro';
+
+// components
+import Hero from '../components/sections/home/Hero.astro';
+import SelectedWorks from '../components/sections/home/SelectedWorks.astro';
+import Pipeline from '../components/sections/home/Pipeline.astro';
+import AiToolkit from '../components/sections/home/AiToolkit.astro';
+import Services from '../components/sections/home/Services.astro';
+import About from '../components/sections/home/About.astro';
+import Faq from '../components/sections/home/Faq.astro';
+---
+
+<Layout
+    title="Home"
+    description="Portfolio of Rajat Karnani — AI & Technology Builder, Data & Analytics Explorer, Digital Creator, and Aspiring Actuary based in Kolkata, India."
+>
+    <Hero />
+    <SelectedWorks />
+    <Pipeline />
+    <AiToolkit />
+    <Services />
+    <About />
+    <Faq />
+</Layout>

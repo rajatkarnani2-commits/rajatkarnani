@@ -1,0 +1,217 @@
+---
+// 1. Bug-free first-visit RK.OS boot sequence (hidden by default so it can NEVER stick on route changes!)
+// 2. Global monochrome clipboard toast ([ COPIED ])
+// 3. Discrete mechanical keystroke SFX toggle (muted by default; AudioContext created lazily on user click)
+---
+
+<!-- Hidden by default in HTML so ClientRouter route swaps can NEVER trap a user on a black screen -->
+<div
+    id="rk-boot"
+    transition:persist
+    aria-hidden="true"
+    style="display: none; opacity: 0;"
+    class="fixed inset-0 z-[200] bg-base-100 flex flex-col items-center justify-center p-6 transition-opacity duration-500"
+>
+    <div class="w-full max-w-md border-2 border-base-900 p-6 flex flex-col gap-3 font-mono text-12 text-base-900 bg-base-100">
+        <div class="flex items-center justify-between border-b border-base-900/30 pb-2">
+            <span class="uppercase tracking-[0.2em]">RK.OS // v2.6</span>
+            <span class="w-2 h-2 rounded-full bg-base-900 animate-pulse"></span>
+        </div>
+        <p id="rk-boot-l1" class="text-base-700 opacity-0 transition-opacity duration-300">&gt; INITIALIZING NEURAL INTERFACE...</p>
+        <p id="rk-boot-l2" class="text-base-700 opacity-0 transition-opacity duration-300">&gt; LOADING 18 PROJECTS · 37 CERTS · 50 SKILLS</p>
+        <p id="rk-boot-l3" class="text-base-900 font-bold opacity-0 transition-opacity duration-300">&gt; STATUS: READY <span class="cli-cursor">_</span></p>
+        <div class="border-t border-base-900/20 pt-2 flex items-center justify-between text-12 text-base-600">
+            <span class="uppercase tracking-widest">KOLKATA_IN // 2026</span>
+            <span id="rk-boot-skip" class="uppercase tracking-widest cursor-pointer hover:text-base-900">[ CLICK TO ENTER ]</span>
+        </div>
+    </div>
+</div>
+
+<!-- Monochrome clipboard toast -->
+<div
+    id="rk-toast"
+    transition:persist
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-16 left-5 z-[110] border-2 border-base-900 bg-base-900 text-base-100 px-4 py-2 font-mono text-12 font-bold uppercase tracking-widest opacity-0 translate-y-3 pointer-events-none transition-all duration-250"
+>
+    [ COPIED TO CLIPBOARD ]
+</div>
+
+<!-- Subtle mechanical keystroke SFX toggle (muted by default) -->
+<button
+    type="button"
+    id="rk-sfx-toggle"
+    transition:persist
+    aria-label="Toggle mechanical typewriter sound effects"
+    aria-pressed="false"
+    class="fixed bottom-5 left-5 z-40 border-2 border-base-900/75 bg-base-100/90 backdrop-blur-md px-3 py-2 flex items-center gap-2 font-mono text-12 uppercase tracking-wider text-base-800 hover:border-base-900 hover:text-base-900 cursor-pointer transition-colors shadow-[0_8px_28px_rgba(0,0,0,0.6)]"
+>
+    <span id="rk-sfx-dot" class="w-1.5 h-1.5 rounded-full bg-base-600"></span>
+    <span id="rk-sfx-label">SFX: OFF</span>
+</button>
+
+<script>
+    function runBootOnce() {
+        const win = window as any;
+        if (win.__rkBootPlayed) return;
+        win.__rkBootPlayed = true;
+
+        const el = document.getElementById('rk-boot');
+        if (!el) return;
+
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let alreadyBooted = false;
+        try {
+            alreadyBooted = sessionStorage.getItem('rk_booted_v3') === '1';
+        } catch {}
+
+        if (reduce || alreadyBooted) {
+            el.style.display = 'none';
+            return;
+        }
+
+        try {
+            sessionStorage.setItem('rk_booted_v3', '1');
+        } catch {}
+
+        el.style.display = 'flex';
+        requestAnimationFrame(() => {
+            el.style.opacity = '1';
+        });
+
+        let dismissed = false;
+        const dismiss = () => {
+            if (dismissed) return;
+            dismissed = true;
+            el.style.opacity = '0';
+            window.setTimeout(() => {
+                el.style.display = 'none';
+                el.remove();
+            }, 520);
+        };
+
+        el.addEventListener('click', dismiss, { once: true });
+
+        const l1 = document.getElementById('rk-boot-l1');
+        const l2 = document.getElementById('rk-boot-l2');
+        const l3 = document.getElementById('rk-boot-l3');
+
+        window.setTimeout(() => l1?.classList.remove('opacity-0'), 180);
+        window.setTimeout(() => l2?.classList.remove('opacity-0'), 800);
+        window.setTimeout(() => l3?.classList.remove('opacity-0'), 1500);
+        window.setTimeout(dismiss, 2450);
+    }
+
+    function showToast(msg: string) {
+        const toast = document.getElementById('rk-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        const win = window as any;
+        if (win.__rkToastTimer) window.clearTimeout(win.__rkToastTimer);
+        win.__rkToastTimer = window.setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-3');
+            toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2000);
+    }
+
+    function bindCopyButtons() {
+        document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((btn) => {
+            if (btn.dataset.copyBound === 'true') return;
+            btn.dataset.copyBound = 'true';
+            btn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const val = btn.dataset.copyEmail || 'rajatkarnani2@gmail.com';
+                try {
+                    await navigator.clipboard.writeText(val);
+                    showToast(`[ COPIED: ${val} ]`);
+                } catch {
+                    showToast(`[ EMAIL: ${val} ]`);
+                }
+            });
+        });
+    }
+
+    function initSfxToggle() {
+        const win = window as any;
+        if (typeof win.__rkSfxEnabled !== 'boolean') {
+            win.__rkSfxEnabled = false;
+        }
+        const btn = document.getElementById('rk-sfx-toggle');
+        const label = document.getElementById('rk-sfx-label');
+        const dot = document.getElementById('rk-sfx-dot');
+        if (!btn || btn.getAttribute('data-bound') === 'true') return;
+        btn.setAttribute('data-bound', 'true');
+
+        btn.addEventListener('click', () => {
+            win.__rkSfxEnabled = !win.__rkSfxEnabled;
+            btn.setAttribute('aria-pressed', String(win.__rkSfxEnabled));
+            if (label) label.textContent = win.__rkSfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+            btn.classList.toggle('bg-base-900', win.__rkSfxEnabled);
+            btn.classList.toggle('text-base-100', win.__rkSfxEnabled);
+            btn.classList.toggle('bg-base-100/90', !win.__rkSfxEnabled);
+            btn.classList.toggle('text-base-800', !win.__rkSfxEnabled);
+            dot?.classList.toggle('bg-base-100', win.__rkSfxEnabled);
+            dot?.classList.toggle('animate-pulse', win.__rkSfxEnabled);
+            dot?.classList.toggle('bg-base-600', !win.__rkSfxEnabled);
+
+            if (win.__rkSfxEnabled) {
+                try {
+                    const AudioCtor = window.AudioContext || (window as any).webkitAudioContext;
+                    if (AudioCtor) {
+                        win.__rkAudioCtx = win.__rkAudioCtx || new AudioCtor();
+                        if (win.__rkAudioCtx.state === 'suspended') win.__rkAudioCtx.resume();
+                    }
+                } catch {}
+                showToast('[ TYPEWRITER SFX: ON ]');
+            } else {
+                try {
+                    if (win.__rkAudioCtx && win.__rkAudioCtx.state === 'running') {
+                        win.__rkAudioCtx.suspend();
+                    }
+                } catch {}
+                showToast('[ TYPEWRITER SFX: OFF ]');
+            }
+        });
+
+        // Cleanly suspend audio when tab loses focus or before navigation swap
+        if (!win.__rkSfxLifecycleBound) {
+            win.__rkSfxLifecycleBound = true;
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && win.__rkAudioCtx?.state === 'running') {
+                    win.__rkAudioCtx.suspend().catch(() => {});
+                }
+            });
+        }
+    }
+
+    // Gentle mechanical key-click synth (exposed globally for typewriter)
+    (window as any).__rkPlayTick = function () {
+        const win = window as any;
+        if (!win.__rkSfxEnabled) return;
+        try {
+            const ctx = win.__rkAudioCtx;
+            if (!ctx || ctx.state !== 'running') return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1350 + Math.random() * 480, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.02);
+            gain.gain.setValueAtTime(0.028, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.026);
+        } catch {}
+    };
+
+    document.addEventListener('astro:page-load', () => {
+        runBootOnce();
+        bindCopyButtons();
+        initSfxToggle();
+    });
+</script>

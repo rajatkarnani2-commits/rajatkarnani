@@ -1,0 +1,52 @@
+---
+// stylesheet
+import "../styles/global.css";
+
+// components
+import BaseHead from "../components/global/BaseHead.astro";
+import Wrapper from "../components/global/Wrapper.astro";
+import NavBar from "../components/global/Navigation.astro";
+import Footer from "../components/global/Footer.astro";
+import CommandPalette from "../components/global/CommandPalette.astro";
+import MotionFX from "../components/global/MotionFX.astro";
+import BootAndToast from "../components/global/BootAndToast.astro";
+
+// assets
+import bg from "../assets/images/bg.jpg";
+import { getImage } from "astro:assets";
+const backgroundImage = await getImage({ src: bg, format: 'jpg' });
+
+// props
+const { title, description, titleTemplate, siteName, ogImage, twitterSite, themeColor, locale, ...seoProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+	<BaseHead
+		title={title}
+		description={description}
+		titleTemplate={titleTemplate}
+		siteName={siteName}
+		ogImage={ogImage}
+		twitterSite={twitterSite}
+		themeColor={themeColor}
+		locale={locale}
+		{...seoProps}
+	/>
+	<body style={`background-image: url(${backgroundImage.src})`} class="bg-cover bg-center bg-no-repeat bg-fixed box-border overflow-x-clip">
+		<!-- Background noise effect -->
+		<div class="noise-[67,22,25] fixed inset-0 pointer-events-none z-0"></div>
+		<!-- Unified Motion Suite (neural canvas, scroll rail, reticle cursor, scramble, tilt, count-up, fade reveal) -->
+		<MotionFX />
+		<!-- Wrapper component to keep all content above noise & neural canvas -->
+		<Wrapper>
+			<NavBar />
+			<main class="flex flex-col xl:gap-36 lg:gap-28 gap-20 pt-3 sm:pt-5 overflow-x-clip">
+				<slot />
+			</main>
+			<Footer />
+		</Wrapper>
+		<CommandPalette />
+		<BootAndToast />
+	</body>
+</html>

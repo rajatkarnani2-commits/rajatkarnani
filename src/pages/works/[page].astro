@@ -1,0 +1,106 @@
+---
+// Layout
+import Layout from "../../layouts/Layout.astro";
+
+// Styling
+import "../../styles/markdown.css";
+
+// Components
+import Container from "../../components/elements/Container.astro";
+import Heading from "../../components/elements/Heading.astro";
+import Text from "../../components/elements/Text.astro";
+import Link from "../../components/elements/Link.astro";
+import { Image } from "astro:assets";
+import barCode from "../../assets/ui/barcode.svg";
+
+// Routing
+import type { GetStaticPaths } from "astro";
+import { render, getCollection } from "astro:content";
+export const getStaticPaths = (async () => {
+    const works = (await getCollection("works", ({ data }) => !data.isDraft))
+        .sort((a, b) => a.data.order - b.data.order);
+    return works.map((work, i) => ({
+        params: { page: work.data.slug },
+        props: {
+            work,
+            prevWork: works[(i - 1 + works.length) % works.length],
+            nextWork: works[(i + 1) % works.length],
+        },
+    }));
+}) satisfies GetStaticPaths;
+
+// props
+const { work, prevWork, nextWork } = Astro.props;
+const { Content } = await render(work);
+const { title, client, category, services, period, description, liveSite, liveLabel, tags } = work.data;
+const details = [
+    { heading: "Context", text: client },
+    { heading: "Category", text: category },
+    { heading: "Scope", text: services },
+    { heading: "Date", text: period },
+];
+---
+
+<Layout
+    title={title}
+    description={description}
+>
+    <Container variant={'xl'} aria-label="Work Details" class="items-center gap-12">
+        <div class="flex flex-col items-center gap-5 w-full max-w-4xl">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <div class="bg-base-900 px-4 py-1 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-base-100"></span>
+                    <span class="font-grunge uppercase text-base-100 text-24 leading-none tracking-wider">{category}</span>
+                </div>
+                <span class="font-mono text-12 uppercase tracking-widest border border-base-900/50 px-3 py-1.5 text-base-800">
+                    ● {liveSite ? "STATUS: LIVE" : "STATUS: ARCHIVED"}
+                </span>
+            </div>
+            <Heading tagName="h1" tagSize="h1" class="text-center leading-[0.95] tracking-wider">{title}</Heading>
+            <Image src={barCode} alt="Barcode" loading="eager" class="opacity-85 mt-2 max-h-9 w-auto" />
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-4xl border-y-2 border-base-900/25 py-6">
+            {
+                details.map((detail) => (
+                    <div class="text-center">
+                        <Heading tagName="h2" tagSize="h5" class="mb-1">{detail.heading}</Heading>
+                        <Text variant={'xsm'} class="text-base-800">{detail.text}</Text>
+                    </div>
+                ))
+            }
+        </div>
+
+        {liveSite && (
+            <Link variant={'button'} href={liveSite} newWindow>{liveLabel || "View Live"} →</Link>
+        )}
+
+        <div class="md:max-w-3xl text-base-900 text-center">
+            <Text variant={'xl'}>{description}</Text>
+        </div>
+
+        <article class="markdown-content md:max-w-3xl flex flex-col gap-4 text-base-800 border-2 border-base-900/30 p-6 md:p-8 bg-base-100/50">
+            <Content />
+        </article>
+
+        {tags && tags.length > 0 && (
+            <div class="flex flex-wrap justify-center gap-2 max-w-2xl">
+                {tags.map((tag) => (
+                    <span class="font-mono text-12 border border-base-900/50 px-3 py-1 text-base-900 uppercase">
+                        {tag}
+                    </span>
+                ))}
+            </div>
+        )}
+
+        <div class="w-full max-w-4xl border-t-2 border-base-900/25 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <Link variant={'button'} href={`/works/${prevWork.data.slug}/`}>
+                ← {prevWork.data.title}
+            </Link>
+            <Link variant={'nav'} href="/works">All 18 Works</Link>
+            <Link variant={'button'} href={`/works/${nextWork.data.slug}/`}>
+                {nextWork.data.title} →
+            </Link>
+        </div>
+    </Container>
+</Layout>

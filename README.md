@@ -1,33 +1,29 @@
-# Hi there 👋, I'm Rajat Karnani!
+# Rajat Karnani — Portfolio
 
-Welcome to the repository for my personal portfolio website! This site serves as a hub to showcase my details, projects, UI/UX design work, and ways to get in touch with me.
+Personal portfolio built with **Astro** + **Tailwind CSS v4** in a minimal monochrome **AI-Grunge** aesthetic.
 
-🔗 **Live Portfolio:** [rajatkarnani2-commits.github.io/rajatkarnani](https://rajatkarnani2-commits.github.io/rajatkarnani/)
+- **Live (Cloudflare Workers):** https://rajatkarnani.rk2.workers.dev
+- **GitHub Pages:** https://rajatkarnani2-commits.github.io/rajatkarnani/
 
----
+## Sections & Pages
+- **Home (`/`)** — Above-the-fold name & portrait, telemetry strip, count-up stats (`150+` AI Tools, `37` Certs, `18` Projects, `50` Skills), Featured Works with rotating neural radar cores, 4-step AI Build Pipeline, AI Toolkit matrix, What I Do, About & FAQ.
+- **Works (`/works/`)** — All 18 projects with instant search, category filters, minimal typographic sleeves, and Prev/Next detail pages.
+- **Certifications (`/certifications/`)** — All 37 LinkedIn-synced credentials across 6 domains with live search & verification links.
+- **About (`/about/`)** — 2021–2026 Build Log timeline, Experience, Education, and 50 skills.
+- **Posts (`/posts/`)** — 21 LinkedIn highlights & milestones.
+- **Resume (`/resume/`)** — Auto-synced one-page A4 resume with studio headshot and direct PDF download (`/Rajat-Karnani-Resume.pdf`).
+- **Contact (`/contact/`)** — One-click copy email + inquiry form.
 
-## 🛠️ Built With
+## Interactive Features
+- Interactive portfolio CLI (**`>_ ASK RK`** / `Ctrl+K`)
+- Persistent neural constellation canvas & Astro View Transitions
+- Live scroll-triggered typewriter text with optional mechanical SFX toggle
+- 3D card tilt + cursor spotlight sheen, matrix glyph hover scramble, custom reticle cursor
+- First-visit `RK.OS // v2.6` boot screen & live Kolkata IST clock
 
-* **HTML5 / CSS3**
-* **UI/UX Design Principles**
-* **GitHub Pages** (for hosting)
-
----
-
-## 📂 Repository Structure
-
-* `index.html` — The main landing page and structure of the portfolio.
-* `images/` — Assets and graphic elements used across the site.
-* `README.md` — Project documentation.
-
----
-
-## 📬 Connect With Me
-
-If you'd like to collaborate, have a question, or just want to say hi, feel free to reach out!
-
-* **Portfolio:** [Visit Website](https://rajatkarnani2-commits.github.io/rajatkarnani/)
-* **GitHub:** [@rajatkarnani2-commits](https://github.com/rajatkarnani2-commits)
-
----
-⭐ *Feel free to star this repository if you find it helpful or interesting!*
+## Local Development
+```bash
+npm install
+npm run dev
+npm run build
+```

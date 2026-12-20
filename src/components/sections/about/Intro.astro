@@ -1,0 +1,38 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import ImageContainer from "../../elements/ImageContainer.astro";
+import Link from "../../elements/Link.astro";
+import { profile } from "../../../data/portfolio";
+
+// assets
+import rajatHero from "../../../assets/images/rajat-hero.jpg";
+---
+
+<Container variant={'xl'}>
+    <Heading tagName="h1" tagSize="h1" class="text-center">Meet Rajat</Heading>
+    <div class="flex md:flex-row flex-col gap-12 lg:gap-16 md:items-center">
+        <div class="flex-1 flex flex-col gap-6">
+            <Text variant={'xl'} class="text-base-900">
+                Aspiring actuary, AI-native builder, and digital creator — always learning, always experimenting, always shipping.
+            </Text>
+            <Text variant={'sm'} class="text-base-800">
+                I'm pursuing B.Com (Hons) in Accounting &amp; Finance at The Bhawanipur Education Society College (2025–2029) and am a Student Member of the Institute of Actuaries of India (IAI), having cleared ACET with a score of 71 and now preparing for CM1.
+            </Text>
+            <Text variant={'sm'} class="text-base-800">
+                My journey started in August 2021 with a Canva illustration of Old Kolkata. Five years later, I've explored 150+ AI tools, earned 37 certifications, developed 50 LinkedIn-verified skills, and shipped 18 apps, games, websites, and visual projects — including ActuArena, SplitSnap, Strike It, and a full-stack wholesale platform for Varsha Impex.
+            </Text>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <Link variant={'button'} href="/resume/">Resume PDF</Link>
+                <Link variant={'button'} href={profile.linkedin} newWindow>LinkedIn</Link>
+                <Link variant={'button'} href={profile.github} newWindow>GitHub</Link>
+                <Link variant={'button'} href={profile.instagram} newWindow>Instagram</Link>
+            </div>
+        </div>
+        <div class="w-full md:w-[380px] lg:w-[440px] h-[440px] md:h-[520px] shrink-0">
+            <ImageContainer src={rajatHero} alt="Rajat Karnani" />
+        </div>
+    </div>
+</Container>

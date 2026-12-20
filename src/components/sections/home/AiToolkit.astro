@@ -1,0 +1,73 @@
+---
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+
+const toolGroups = [
+    {
+        code: "MOD_01",
+        title: "LLMs & Reasoning",
+        count: "30+",
+        items: ["ChatGPT / GPT", "Claude", "Gemini", "Perplexity", "DeepSeek", "Prompt Engineering"]
+    },
+    {
+        code: "MOD_02",
+        title: "AI Coding & Agents",
+        count: "35+",
+        items: ["Agentic IDEs", "AI App Builders", "Hugging Face Agents", "GitHub Workflows", "PWA & APK Shipping"]
+    },
+    {
+        code: "MOD_03",
+        title: "Visual & Video Gen",
+        count: "30+",
+        items: ["AI Video Direction", "Image Generation", "Canva", "Ibis Paint X", "Logo & Poster Systems"]
+    },
+    {
+        code: "MOD_04",
+        title: "Data & Research",
+        count: "30+",
+        items: ["Boolean Sourcing", "Market Mapping", "Data Mining", "Excel Databases", "OCR & Extraction"]
+    },
+    {
+        code: "MOD_05",
+        title: "Cloud & Automation",
+        count: "25+",
+        items: ["Cloudflare Workers", "Firebase / Firestore", "Azure AI Basics", "AWS Prompting", "Google Workspace"]
+    }
+];
+---
+
+<Container variant={'xl'} class="gap-12">
+    <div class="text-center flex flex-col gap-3">
+        <Text variant={'xsm'} class="text-base-700 uppercase tracking-[0.25em]">
+            [ STACK // 150+ AI TOOLS EXPLORED ]
+        </Text>
+        <Heading tagName="h2" tagSize="h2">AI Toolkit</Heading>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {toolGroups.map((group) => (
+            <div
+                data-reveal-item
+                data-tilt
+                class="border-2 border-base-900/75 bg-base-100/55 backdrop-blur-sm p-5 flex flex-col gap-4 hover:border-base-900 transition-colors overflow-hidden"
+            >
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-12 text-base-700 tracking-widest">{group.code}</span>
+                    <span class="font-grunge text-24 text-base-900 leading-none tracking-wider">{group.count}</span>
+                </div>
+                <Heading tagName="h3" tagSize="h6" class="text-base-900 tracking-wider border-b border-base-900/25 pb-2">
+                    {group.title}
+                </Heading>
+                <ul class="flex flex-col gap-1.5">
+                    {group.items.map((item) => (
+                        <li class="font-mono text-12 text-base-800 flex items-center gap-2">
+                            <span class="text-base-600">›</span>
+                            <span>{item}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))}
+    </div>
+</Container>

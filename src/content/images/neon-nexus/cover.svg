@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#0d0c0c"/>
+  <rect x="18" y="18" width="564" height="564" fill="none" stroke="#e5e5e5" stroke-width="2" stroke-opacity="0.28"/>
+  <text x="38" y="64" font-family="monospace" font-size="14" font-weight="700" fill="#a3a3a3" letter-spacing="3">RK // 08</text>
+  <text x="562" y="64" font-family="monospace" font-size="13" fill="#e5e5e5" text-anchor="end" letter-spacing="2">GAME DEV</text>
+  <line x1="38" y1="84" x2="562" y2="84" stroke="#e5e5e5" stroke-opacity="0.2" stroke-width="1"/>
+  <g transform="translate(40, 128) scale(1.3)">
+    <clipPath id="clip-08"><rect width="400" height="225" rx="6"/></clipPath>
+    <g clip-path="url(#clip-08)">
+      
+    <defs>
+      <filter id="neonBlur"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect width="400" height="225" fill="#01080a"/>
+    <!-- ambient glow bg -->
+    <ellipse cx="200" cy="112" rx="130" ry="80" fill="#00ffcc" opacity=".03"/>
+    <!-- game title -->
+    <text x="200" y="22" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700" fill="#00ffcc" text-anchor="middle" letter-spacing="6" opacity=".7">NEON NEXUS</text>
+    <!-- grid lines with glow -->
+    <line x1="148" y1="38" x2="148" y2="198" stroke="#00ffcc" stroke-width="2.5" opacity=".8"/>
+    <line x1="252" y1="38" x2="252" y2="198" stroke="#00ffcc" stroke-width="2.5" opacity=".8"/>
+    <line x1="44" y1="91" x2="356" y2="91" stroke="#00ffcc" stroke-width="2.5" opacity=".8"/>
+    <line x1="44" y1="145" x2="356" y2="145" stroke="#00ffcc" stroke-width="2.5" opacity=".8"/>
+    <!-- glow halos on lines -->
+    <line x1="148" y1="38" x2="148" y2="198" stroke="#00ffcc" stroke-width="12" opacity=".07"/>
+    <line x1="252" y1="38" x2="252" y2="198" stroke="#00ffcc" stroke-width="12" opacity=".07"/>
+    <line x1="44" y1="91" x2="356" y2="91" stroke="#00ffcc" stroke-width="12" opacity=".07"/>
+    <line x1="44" y1="145" x2="356" y2="145" stroke="#00ffcc" stroke-width="12" opacity=".07"/>
+    <!-- X top-left -->
+    <line x1="64" y1="50" x2="122" y2="80" stroke="#ff2d78" stroke-width="4" opacity=".95"/>
+    <line x1="122" y1="50" x2="64" y2="80" stroke="#ff2d78" stroke-width="4" opacity=".95"/>
+    <line x1="64" y1="50" x2="122" y2="80" stroke="#ff2d78" stroke-width="14" opacity=".12"/>
+    <line x1="122" y1="50" x2="64" y2="80" stroke="#ff2d78" stroke-width="14" opacity=".12"/>
+    <!-- O top-center -->
+    <circle cx="200" cy="65" r="24" fill="none" stroke="#00ffcc" stroke-width="4" opacity=".95"/>
+    <circle cx="200" cy="65" r="24" fill="none" stroke="#00ffcc" stroke-width="16" opacity=".1"/>
+    <!-- X top-right -->
+    <line x1="272" y1="50" x2="336" y2="80" stroke="#ff2d78" stroke-width="4" opacity=".95"/>
+    <line x1="336" y1="50" x2="272" y2="80" stroke="#ff2d78" stroke-width="4" opacity=".95"/>
+    <!-- O center-left -->
+    <circle cx="96" cy="118" r="24" fill="none" stroke="#00ffcc" stroke-width="4" opacity=".95"/>
+    <!-- X center -->
+    <line x1="176" y1="104" x2="224" y2="132" stroke="#ff2d78" stroke-width="4" opacity=".95"/>
+    <line x1="224" y1="104" x2="176" y2="132" stroke="#ff2d78" stroke-width="4" opacity=".95"/>
+    <!-- O center-right -->
+    <circle cx="304" cy="118" r="24" fill="none" stroke="#00ffcc" stroke-width="4" opacity=".5"/>
+    <!-- bottom row - empty -->
+    <!-- win diagonal highlight -->
+    <line x1="64" y1="50" x2="224" y2="118" stroke="#ffff00" stroke-width="2" stroke-dasharray="6 4" opacity=".5"/>
+    <line x1="224" y1="118" x2="336" y2="185" stroke="#ffff00" stroke-width="2" stroke-dasharray="6 4" opacity=".5"/>
+    <!-- score -->
+    <rect x="130" y="200" width="140" height="20" rx="6" fill="#011212"/>
+    <text x="200" y="214" font-family="JetBrains Mono,monospace" font-size="10" fill="#00ffcc" text-anchor="middle" opacity=".7">X: 3  ·  DRAW: 1  ·  O: 1</text>
+  
+    </g>
+    <rect width="400" height="225" rx="6" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+  </g>
+  <line x1="38" y1="468" x2="562" y2="468" stroke="#e5e5e5" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="38" y="514" font-family="monospace" font-size="22" font-weight="700" fill="#f5f5f5" letter-spacing="1">NEON NEXUS</text>
+  <text x="38" y="544" font-family="monospace" font-size="12" fill="#9ca3af" letter-spacing="2">RAJAT KARNANI · ARCHIVE 2026</text>
+  <rect x="514" y="498" width="48" height="48" fill="none" stroke="#f5f5f5" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M526 534 L550 510 M550 510 L534 510 M550 510 L550 526" stroke="#f5f5f5" stroke-width="2.5" fill="none"/>
+</svg>

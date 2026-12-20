@@ -1,0 +1,114 @@
+---
+// components
+import Heading from "../elements/Heading.astro";
+import Text from "../elements/Text.astro";
+
+// props
+const { slug, title, client, category, period = "", indexLabel = "" } = Astro.props;
+---
+
+<div class="group w-full max-w-[380px] mx-auto pr-10 sm:pr-14" data-reveal-item data-category={category}>
+    <a href={`/works/${slug}`} class="block focus:outline-none">
+        <div class="relative w-[220px] h-[220px] xsm:w-[230px] xsm:h-[230px] sm:w-[260px] sm:h-[260px] md:w-[290px] md:h-[290px] xl:w-[310px] xl:h-[310px] overflow-visible mb-6">
+            <!-- Rotating Neural Orbital Radar Core (replaces music vinyl disc) -->
+            <div
+                aria-hidden="true"
+                class="absolute top-0 -right-10 sm:-right-12 z-0 w-full h-full transition-all duration-500 ease-out group-hover:-right-16 sm:group-hover:-right-20 opacity-90 pointer-events-none"
+            >
+                <svg
+                    viewBox="0 0 240 240"
+                    class="w-full h-full animate-[spin_18s_linear_infinite]"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <!-- Outer dashed telemetry ring -->
+                    <circle cx="120" cy="120" r="110" stroke="#f5f5f4" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 6" />
+                    <!-- Primary solid orbital ring -->
+                    <circle cx="120" cy="120" r="92" stroke="#f5f5f4" stroke-opacity="0.7" stroke-width="1.2" />
+                    <!-- Inner dashed ring -->
+                    <circle cx="120" cy="120" r="68" stroke="#f5f5f4" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="10 6" />
+                    <!-- Core ring -->
+                    <circle cx="120" cy="120" r="40" stroke="#f5f5f4" stroke-opacity="0.7" stroke-width="1.2" />
+                    <circle cx="120" cy="120" r="14" stroke="#f5f5f4" stroke-opacity="0.9" stroke-width="1.2" />
+                    <circle cx="120" cy="120" r="4" fill="#f5f5f4" />
+
+                    <!-- Crosshair axes -->
+                    <line x1="120" y1="6" x2="120" y2="234" stroke="#f5f5f4" stroke-opacity="0.22" stroke-width="1" />
+                    <line x1="6" y1="120" x2="234" y2="120" stroke="#f5f5f4" stroke-opacity="0.22" stroke-width="1" />
+                    <line x1="40" y1="40" x2="200" y2="200" stroke="#f5f5f4" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 5" />
+                    <line x1="200" y1="40" x2="40" y2="200" stroke="#f5f5f4" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 5" />
+
+                    <!-- Cardinal precision ticks -->
+                    <line x1="120" y1="22" x2="120" y2="34" stroke="#f5f5f4" stroke-width="2" />
+                    <line x1="120" y1="206" x2="120" y2="218" stroke="#f5f5f4" stroke-width="2" />
+                    <line x1="22" y1="120" x2="34" y2="120" stroke="#f5f5f4" stroke-width="2" />
+                    <line x1="206" y1="120" x2="218" y2="120" stroke="#f5f5f4" stroke-width="2" />
+
+                    <!-- Neural constellation vector links -->
+                    <polyline points="120,28 185,55 212,120 176,184 96,208 42,164 56,74 120,28" stroke="#f5f5f4" stroke-opacity="0.32" stroke-width="1" />
+                    <line x1="185" y1="55" x2="148" y2="92" stroke="#f5f5f4" stroke-opacity="0.35" stroke-width="1" />
+                    <line x1="42" y1="164" x2="92" y2="148" stroke="#f5f5f4" stroke-opacity="0.35" stroke-width="1" />
+
+                    <!-- Neural nodes -->
+                    <circle cx="120" cy="28" r="4" fill="#f5f5f4" />
+                    <circle cx="185" cy="55" r="3.5" fill="#f5f5f4" />
+                    <circle cx="212" cy="120" r="4.5" fill="#0d0c0c" stroke="#f5f5f4" stroke-width="1.5" />
+                    <circle cx="176" cy="184" r="3.5" fill="#f5f5f4" />
+                    <circle cx="96" cy="208" r="3" fill="#f5f5f4" />
+                    <circle cx="42" cy="164" r="4" fill="#0d0c0c" stroke="#f5f5f4" stroke-width="1.5" />
+                    <circle cx="56" cy="74" r="3.5" fill="#f5f5f4" />
+                    <circle cx="148" cy="92" r="2.5" fill="#f5f5f4" />
+                    <circle cx="92" cy="148" r="2.5" fill="#f5f5f4" />
+                </svg>
+            </div>
+
+            <!-- Translucent frosted smoked-glass module sleeve (zero preview images, crisp contrast, 3D tilt + spotlight sheen) -->
+            <div data-tilt class="relative w-full h-full z-20 border-2 border-base-900/90 bg-base-100/55 backdrop-blur-md p-4 sm:p-5 flex flex-col justify-between overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-all duration-300 group-hover:bg-base-100/42 group-hover:border-base-900">
+                <!-- Subtle grid mesh texture inside sleeve -->
+                <div
+                    aria-hidden="true"
+                    class="absolute inset-0 pointer-events-none opacity-[0.07]"
+                    style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 28px 28px;"
+                ></div>
+
+                <!-- Corner reticle ticks -->
+                <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t border-r border-base-900/60"></span>
+                <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b border-l border-base-900/60"></span>
+
+                <!-- Top sleeve meta -->
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                    <div class="bg-base-900 px-2.5 py-1 flex items-center gap-1.5 shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-base-100 shrink-0"></span>
+                        <span class="font-grunge uppercase text-base-100 text-20 sm:text-24 leading-none tracking-wider whitespace-nowrap">
+                            {category}
+                        </span>
+                    </div>
+                    {indexLabel && (
+                        <span class="font-mono text-12 font-bold text-base-900 tracking-widest drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] shrink-0">
+                            NODE_{indexLabel}
+                        </span>
+                    )}
+                </div>
+
+                <!-- Center sleeve title -->
+                <div class="relative z-10 my-auto py-3">
+                    <p class="font-grunge uppercase text-base-900 text-32 sm:text-40 md:text-48 leading-[1.02] tracking-wider break-words drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+                        {title}
+                    </p>
+                </div>
+
+                <!-- Bottom sleeve meta -->
+                <div class="relative z-10 flex items-center justify-between gap-2 border-t border-base-900/45 pt-2.5">
+                    <span class="font-mono text-12 text-base-900 uppercase tracking-wider truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+                        {period || client}
+                    </span>
+                    <span class="font-mono text-16 font-bold text-base-900 leading-none shrink-0 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                        ↗
+                    </span>
+                </div>
+            </div>
+        </div>
+        <Heading tagName="h3" tagSize="h4" class="group-hover:underline leading-tight tracking-wider">{title}</Heading>
+        <Text variant={'md'} class="mt-1 tracking-wide">{client}</Text>
+    </a>
+</div>
