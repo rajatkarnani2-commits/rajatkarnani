@@ -102,12 +102,12 @@ function buildJsonLd() {
     name: formattedTitle,
     description,
     url: canonicalURL,
-    ...(ogImage && { image: ogImage }),
+    ...(absoluteOgImage && { image: absoluteOgImage }),
     ...(siteName && {
       publisher: {
         "@type": "Organization",
         name: siteName,
-        ...(ogImage && { logo: { "@type": "ImageObject", url: ogImage } }),
+        ...(absoluteOgImage && { logo: { "@type": "ImageObject", url: absoluteOgImage } }),
       },
     }),
   };
