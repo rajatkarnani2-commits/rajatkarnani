@@ -221,25 +221,38 @@
         }
     }
 
-    // Gentle mechanical key-click synth (exposed globally for typewriter)
+    // Soft, subtle dampened key-tap synth (low volume, smooth envelope, throttled so clicks never buzz/creak)
     (window as any).__rkPlayTick = function () {
         const win = window as any;
         if (!win.__rkSfxEnabled) return;
         try {
             const ctx = win.__rkAudioCtx;
             if (!ctx || ctx.state !== 'running') return;
+            const nowMs = performance.now();
+            if (win.__rkLastTickMs && nowMs - win.__rkLastTickMs < 36) return;
+            win.__rkLastTickMs = nowMs;
+
             const now = ctx.currentTime;
             const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
             const gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(1350 + Math.random() * 480, now);
-            osc.frequency.exponentialRampToValueAtTime(220, now + 0.02);
-            gain.gain.setValueAtTime(0.028, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
-            osc.connect(gain);
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520 + Math.random() * 140, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.018);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(900, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.010, now + 0.0025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+
+            osc.connect(filter);
+            filter.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.026);
+            osc.stop(now + 0.024);
         } catch {}
     };
 
