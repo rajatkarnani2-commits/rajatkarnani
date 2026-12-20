@@ -1,7 +1,7 @@
 ---
 // 1. Bug-free first-visit RK.OS boot sequence (hidden by default so it can NEVER stick on route changes!)
 // 2. Global monochrome clipboard toast ([ COPIED ])
-// 3. Discrete mechanical keystroke SFX toggle (muted by default; AudioContext created lazily on user click)
+// 3. Discrete mechanical keystroke SFX toggle (ON by default; auto-unlocks on first interaction)
 ---
 
 <!-- Hidden by default in HTML so ClientRouter route swaps can NEVER trap a user on a black screen -->
@@ -38,17 +38,17 @@
     [ COPIED TO CLIPBOARD ]
 </div>
 
-<!-- Subtle mechanical keystroke SFX toggle (muted by default) -->
+<!-- Subtle mechanical keystroke SFX toggle (ON by default) -->
 <button
     type="button"
     id="rk-sfx-toggle"
     transition:persist
     aria-label="Toggle mechanical typewriter sound effects"
-    aria-pressed="false"
-    class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 border-2 border-base-900/75 bg-base-100/95 backdrop-blur-md px-3 py-2 flex items-center gap-2 font-mono text-12 uppercase tracking-wider text-base-800 hover:border-base-900 hover:text-base-900 cursor-pointer transition-colors shadow-[0_8px_28px_rgba(0,0,0,0.6)]"
+    aria-pressed="true"
+    class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 border-2 border-base-900 bg-base-900 text-base-100 backdrop-blur-md px-3 py-2 flex items-center gap-2 font-mono text-12 uppercase tracking-wider cursor-pointer transition-colors shadow-[0_8px_28px_rgba(0,0,0,0.6)]"
 >
-    <span id="rk-sfx-dot" class="w-1.5 h-1.5 rounded-full bg-base-600"></span>
-    <span id="rk-sfx-label">SFX: OFF</span>
+    <span id="rk-sfx-dot" class="w-1.5 h-1.5 rounded-full bg-base-100 animate-pulse"></span>
+    <span id="rk-sfx-label">SFX: ON</span>
 </button>
 
 <script>
@@ -134,37 +134,58 @@
         });
     }
 
+    function ensureAudioCtx() {
+        const win = window as any;
+        try {
+            const AudioCtor = window.AudioContext || (window as any).webkitAudioContext;
+            if (!AudioCtor) return;
+            win.__rkAudioCtx = win.__rkAudioCtx || new AudioCtor();
+            if (win.__rkAudioCtx.state === 'suspended') {
+                win.__rkAudioCtx.resume().catch(() => {});
+            }
+        } catch {}
+    }
+
     function initSfxToggle() {
         const win = window as any;
         if (typeof win.__rkSfxEnabled !== 'boolean') {
-            win.__rkSfxEnabled = false;
+            win.__rkSfxEnabled = true;
         }
         const btn = document.getElementById('rk-sfx-toggle');
         const label = document.getElementById('rk-sfx-label');
         const dot = document.getElementById('rk-sfx-dot');
-        if (!btn || btn.getAttribute('data-bound') === 'true') return;
+        if (!btn) return;
+
+        const syncUi = () => {
+            const on = Boolean(win.__rkSfxEnabled);
+            btn.setAttribute('aria-pressed', String(on));
+            if (label) label.textContent = on ? 'SFX: ON' : 'SFX: OFF';
+            btn.classList.toggle('bg-base-900', on);
+            btn.classList.toggle('text-base-100', on);
+            btn.classList.toggle('border-base-900', on);
+            btn.classList.toggle('bg-base-100/95', !on);
+            btn.classList.toggle('text-base-800', !on);
+            btn.classList.toggle('border-base-900/75', !on);
+            dot?.classList.toggle('bg-base-100', on);
+            dot?.classList.toggle('animate-pulse', on);
+            dot?.classList.toggle('bg-base-600', !on);
+        };
+        syncUi();
+
+        if (btn.getAttribute('data-bound') === 'true') return;
         btn.setAttribute('data-bound', 'true');
+
+        // Attempt immediate start; browsers that block autoplay unlock seamlessly on first gesture
+        if (win.__rkSfxEnabled) {
+            ensureAudioCtx();
+        }
 
         btn.addEventListener('click', () => {
             win.__rkSfxEnabled = !win.__rkSfxEnabled;
-            btn.setAttribute('aria-pressed', String(win.__rkSfxEnabled));
-            if (label) label.textContent = win.__rkSfxEnabled ? 'SFX: ON' : 'SFX: OFF';
-            btn.classList.toggle('bg-base-900', win.__rkSfxEnabled);
-            btn.classList.toggle('text-base-100', win.__rkSfxEnabled);
-            btn.classList.toggle('bg-base-100/90', !win.__rkSfxEnabled);
-            btn.classList.toggle('text-base-800', !win.__rkSfxEnabled);
-            dot?.classList.toggle('bg-base-100', win.__rkSfxEnabled);
-            dot?.classList.toggle('animate-pulse', win.__rkSfxEnabled);
-            dot?.classList.toggle('bg-base-600', !win.__rkSfxEnabled);
+            syncUi();
 
             if (win.__rkSfxEnabled) {
-                try {
-                    const AudioCtor = window.AudioContext || (window as any).webkitAudioContext;
-                    if (AudioCtor) {
-                        win.__rkAudioCtx = win.__rkAudioCtx || new AudioCtor();
-                        if (win.__rkAudioCtx.state === 'suspended') win.__rkAudioCtx.resume();
-                    }
-                } catch {}
+                ensureAudioCtx();
                 showToast('[ TYPEWRITER SFX: ON ]');
             } else {
                 try {
@@ -176,12 +197,27 @@
             }
         });
 
-        // Cleanly suspend audio when tab loses focus or before navigation swap
+        // Auto-unlock AudioContext on first user interaction & manage tab visibility cleanly
         if (!win.__rkSfxLifecycleBound) {
             win.__rkSfxLifecycleBound = true;
+            const unlock = (e: Event) => {
+                if ((e.target as Element | null)?.closest?.('#rk-sfx-toggle')) return;
+                if (win.__rkSfxEnabled) ensureAudioCtx();
+                if (win.__rkAudioCtx?.state === 'running') {
+                    document.removeEventListener('pointerdown', unlock, true);
+                    document.removeEventListener('keydown', unlock, true);
+                    document.removeEventListener('touchstart', unlock, true);
+                }
+            };
+            document.addEventListener('pointerdown', unlock, { passive: true, capture: true });
+            document.addEventListener('keydown', unlock, { passive: true, capture: true });
+            document.addEventListener('touchstart', unlock, { passive: true, capture: true });
+
             document.addEventListener('visibilitychange', () => {
                 if (document.hidden && win.__rkAudioCtx?.state === 'running') {
                     win.__rkAudioCtx.suspend().catch(() => {});
+                } else if (!document.hidden && win.__rkSfxEnabled && win.__rkAudioCtx?.state === 'suspended') {
+                    win.__rkAudioCtx.resume().catch(() => {});
                 }
             });
         }
