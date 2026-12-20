@@ -51,7 +51,7 @@ const works = (await getCollection("works", ({ data }) => !data.isDraft))
 
         <!-- Quick prompt chips -->
         <div class="px-4 py-2.5 border-t border-base-900/20 flex flex-wrap gap-2">
-            {["whoami", "latest", "stack", "projects", "certs", "qr", "invert", "matrix", "contact"].map((cmd) => (
+            {["whoami", "latest", "stack", "projects", "certs", "qr", "invert", "contact"].map((cmd) => (
                 <button
                     type="button"
                     data-cli-cmd={cmd}
@@ -147,12 +147,7 @@ const works = (await getCollection("works", ({ data }) => !data.isDraft))
                 return;
             }
             if (q === 'help') {
-                appendLine(`Commands: whoami · latest · stack · projects · ai tools · certs · skills · experience · posts · resume · github · qr · invert · matrix · contact · clear\nOr search any project by name (e.g. "actuarena", "splitsnap", "varsha", "strike it").`);
-                return;
-            }
-            if (q === 'matrix' || q === 'rain') {
-                const on = window.__rkToggleMatrix ? window.__rkToggleMatrix() : false;
-                appendLine(on ? `Matrix code-rain layer: <span class="font-bold">ONLINE</span> (run "matrix" again to disable).` : `Matrix code-rain layer: <span class="font-bold">OFFLINE</span>.`);
+                appendLine(`Commands: whoami · latest · stack · projects · ai tools · certs · skills · experience · posts · resume · github · qr · invert · contact · clear\nOr search any project by name (e.g. "actuarena", "splitsnap", "varsha", "strike it").`);
                 return;
             }
             if (q === 'invert' || q === 'theme' || q === 'light' || q === 'dark' || q === 'paper') {
