@@ -2,7 +2,7 @@
 @plugin "tailwindcss-noise";
 
 @theme {
-    /* COLORS */
+    /* COLORS (Dark Obsidian default) */
     --color-base-100: oklch(14% 0.004 49.25);
     --color-base-200: oklch(21% 0.006 56.043);
     --color-base-300: oklch(26% 0.007 34.298);
@@ -46,14 +46,71 @@
     --breakpoint-xl: 1440px;
 }
 
+/* =====================================================================
+   Editorial White-Paper Mode (flipped via navbar theme button or `> invert`)
+   ===================================================================== */
+:root[data-theme="paper"] {
+    --color-base-100: oklch(97.5% 0.004 85);
+    --color-base-200: oklch(93% 0.006 85);
+    --color-base-300: oklch(87% 0.007 85);
+    --color-base-400: oklch(72% 0.008 85);
+    --color-base-500: oklch(56% 0.01 70);
+    --color-base-600: oklch(44% 0.01 60);
+    --color-base-700: oklch(34% 0.01 50);
+    --color-base-800: oklch(22% 0.008 45);
+    --color-base-900: oklch(13% 0.005 45);
+    color-scheme: light;
+}
+
+:root[data-theme="paper"] body {
+    background-color: var(--color-base-100);
+    color: var(--color-base-900);
+}
+
+/* Invert dark stone background image cleanly in paper mode */
+:root[data-theme="paper"] .rk-bg-photo {
+    filter: invert(0.94) brightness(1.06) contrast(0.9);
+}
+
+:root[data-theme="paper"] .noise-\[67\,22\,25\] {
+    opacity: 0.18;
+}
+
+:root[data-theme="paper"] img[src*="barcode"],
+:root[data-theme="paper"] img[src*="symbolWhite"] {
+    filter: invert(1);
+}
+
+:root[data-theme="paper"] .rk-cursor-ring {
+    border-color: rgba(20, 20, 20, 0.78);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+:root[data-theme="paper"] .rk-cursor-dot {
+    background-color: #141414;
+}
+
+:root[data-theme="paper"] [data-tilt]::after {
+    background: radial-gradient(
+        260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(0, 0, 0, 0.08),
+        transparent 68%
+    );
+}
+
+:root[data-theme="paper"] #resume-sheet {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
 /* Global safe overflow + dark color-scheme so mobile overscroll, URL-bar collapse, and scrollbars never flash white */
 html,
 body {
     overflow-x: clip;
     max-width: 100%;
-    background-color: oklch(14% 0.004 49.25);
+    background-color: var(--color-base-100);
     color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 /* Dedicated fixed background layer class: covers largest mobile viewport so collapsing URL bars never expose white */
@@ -111,6 +168,30 @@ body {
     [data-tilt]:hover::after {
         opacity: 1;
     }
+}
+
+/* PCB silicon trace signal pulse animation */
+@keyframes rk-pcb-flow {
+    from { stroke-dashoffset: 180; }
+    to { stroke-dashoffset: 0; }
+}
+
+.rk-pcb-pulse path {
+    animation: rk-pcb-flow 3.2s linear infinite;
+}
+
+/* Infinite minimal tech-stack marquee */
+@keyframes rk-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.rk-marquee-track {
+    animation: rk-marquee 34s linear infinite;
+}
+
+.rk-marquee-track:hover {
+    animation-play-state: paused;
 }
 
 /* Custom Precision Reticle Cursor */
@@ -185,16 +266,16 @@ body {
         transform: none !important;
         transition: none !important;
     }
-    .cli-cursor {
+    .cli-cursor,
+    .rk-pcb-pulse path,
+    .rk-marquee-track {
         animation: none !important;
     }
     [data-tilt] {
         transform: none !important;
         transition: none !important;
     }
-    .rk-cursor {
-        display: none !important;
-    }
+    .rk-cursor,
     .tw-typing::after {
         display: none !important;
     }

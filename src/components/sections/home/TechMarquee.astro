@@ -1,0 +1,37 @@
+---
+// Minimal infinite monochrome tech-stack marquee strip
+const items = [
+    "AI AGENTS",
+    "ASTRO",
+    "CLOUDFLARE WORKERS",
+    "REACT",
+    "TYPESCRIPT",
+    "FIREBASE",
+    "PWA",
+    "AI OCR",
+    "KATEX",
+    "AWS PROMPTING",
+    "GOOGLE GEMINI",
+    "TAILWIND V4",
+    "DATA MINING",
+    "GITHUB PAGES",
+    "NODE.JS",
+];
+---
+
+<section
+    aria-label="Core Technology Stack"
+    data-no-type
+    class="w-full overflow-hidden border-y-2 border-base-900/20 bg-base-100/45 py-4 -my-8 select-none"
+>
+    <div class="rk-marquee-track flex w-max items-center gap-8">
+        {[...items, ...items].map((label) => (
+            <span class="flex items-center gap-8 whitespace-nowrap shrink-0">
+                <span class="font-mono text-12 sm:text-sm font-semibold uppercase tracking-[0.22em] text-base-800">
+                    {label}
+                </span>
+                <span class="w-1.5 h-1.5 bg-base-900/60 rotate-45 shrink-0" aria-hidden="true"></span>
+            </span>
+        ))}
+    </div>
+</section>

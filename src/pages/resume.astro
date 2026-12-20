@@ -4,6 +4,7 @@ import Heading from "../components/elements/Heading.astro";
 import Text from "../components/elements/Text.astro";
 import { Image } from "astro:assets";
 import rajatResume from "../assets/images/rajat-resume.jpg";
+import qrSvg from "../assets/ui/portfolio-qr.svg";
 import { profile, experience, education, skillGroups, certifications } from "../data/portfolio";
 import { getCollection } from "astro:content";
 
@@ -148,6 +149,19 @@ const topCerts = certifications.slice(0, 10);
                     ))}
                 </ul>
             </section>
+
+            <!-- Portfolio URL & Scannable QR footer -->
+            <footer class="border-t-2 border-neutral-900 pt-3 flex items-center justify-between gap-4 mt-1">
+                <div class="flex flex-col gap-0.5 text-12 text-neutral-700 leading-snug">
+                    <span class="font-bold uppercase tracking-widest text-neutral-900">Scan for Interactive Portfolio, 18 Projects &amp; 37 Verified Certs</span>
+                    <a href="https://rajatkarnani2-commits.github.io/rajatkarnani/" class="underline text-neutral-900">
+                        https://rajatkarnani2-commits.github.io/rajatkarnani/
+                    </a>
+                </div>
+                <div class="p-1 border border-neutral-900 bg-white shrink-0">
+                    <Image src={qrSvg} alt="QR code to Rajat Karnani portfolio" class="w-12 h-12 sm:w-14 sm:h-14 block" loading="eager" />
+                </div>
+            </footer>
         </article>
     </section>
 </Layout>
@@ -167,13 +181,16 @@ const topCerts = certifications.slice(0, 10);
             print-color-adjust: exact !important;
         }
         :global(nav),
-        :global(footer),
+        :global(body > div > section > footer),
+        :global(#rk-footer),
         :global(.noise-\[67\,22\,25\]),
         :global(#rk-neural-canvas),
         :global(#rk-cli-fab),
         :global(#rk-cli-overlay),
         :global(#rk-sfx-toggle),
         :global(#rk-toast),
+        :global(#rk-back-to-top),
+        :global(#rk-qr-overlay),
         :global(.rk-cursor),
         :global(#rk-boot),
         :global(.print\:hidden) {
@@ -192,10 +209,19 @@ const topCerts = certifications.slice(0, 10);
         #resume-sheet {
             border: 0 !important;
             box-shadow: none !important;
-            padding: 2mm !important;
-            gap: 10px !important;
+            padding: 1.5mm !important;
+            gap: 8px !important;
             max-width: 100% !important;
             width: 100% !important;
+        }
+        #resume-sheet footer {
+            display: flex !important;
+            padding-top: 8px !important;
+            break-inside: avoid;
+        }
+        #resume-sheet footer img {
+            width: 48px !important;
+            height: 48px !important;
         }
         #resume-sheet header {
             padding-bottom: 10px !important;

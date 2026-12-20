@@ -1,0 +1,141 @@
+---
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+
+const demos = [
+    {
+        id: "actuarena",
+        name: "ActuArena",
+        meta: "IAI & IFoA Mock Test Arena · Dec 2026",
+        url: "https://actuarena.pages.dev/",
+        idea: "Actuarial candidates struggled with generic AI tools hallucinating retired 1992 tables and Orange Book notation — with zero real exam clock pacing (~2.25 mins/mark).",
+        prompt: "Architect a zero-upload mock exam engine with strict board isolation (IAI IALM 2012-14 vs IFoA TMNL16/TFNL16 2025 Red Edition). Mix 2–3 mark MCQs with 8–10 mark multi-part questions calibrated to timer. Enforce 00:00 auto-submit, draft persistence, sign-strict (+ vs -) deterministic grading, and post-submit KaTeX step-by-step derivations.",
+        result: "Shipped live on Cloudflare Pages — serving IAI & IFoA students across CM1, CM2, CS1, CS2, CB1, and CB2 with zero PDF uploads, strict board separation, and instant Red Book grading feedback."
+    },
+    {
+        id: "splitsnap",
+        name: "SplitSnap",
+        meta: "Expense & Route Splitter · Nov 2026",
+        url: "https://splitsnapp.pages.dev/",
+        idea: "Splitting multi-stop cab rides and long group bills broke on floating-point rounding drift (missing ₹0.01) and asymmetric rider stops.",
+        prompt: "Convert every rupee amount to integer paise with Largest Remainder rounding so shares always sum exactly to the total. Build a leg-by-leg route splitter (active riders per stop), integrate receipt OCR + mixed English/Hinglish voice split commands, proportional tax/discount distribution, trip debt simplification, and dynamic multi-UPI QR settlement stubs.",
+        result: "Shipped cross-platform (Web PWA, Android APK & Windows) — tested on real Kolkata multi-stop cab routes with ₹0.00 rounding drift, capped gift pools, and instant UPI settlement."
+    }
+];
+---
+
+<Container variant={'xl'} class="gap-12">
+    <div class="text-center flex flex-col gap-3">
+        <Text variant={'xsm'} class="text-base-700 uppercase tracking-[0.25em]">
+            [ INSIDE THE WORKFLOW // PROMPT → PRODUCTION ]
+        </Text>
+        <Heading tagName="h2" tagSize="h2">How I Prompt &amp; Ship</Heading>
+    </div>
+
+    <div class="max-w-4xl mx-auto w-full border-2 border-base-900 bg-base-100/60 backdrop-blur-sm p-5 sm:p-8 flex flex-col gap-6" data-no-type>
+        <!-- Project switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-base-900/25 pb-4">
+            <div class="flex flex-wrap gap-2" id="rk-demo-projects">
+                {demos.map((d, i) => (
+                    <button
+                        type="button"
+                        data-demo-project={d.id}
+                        class:list={[
+                            "font-grunge text-24 uppercase tracking-wider px-4 py-1.5 border-2 border-base-900 leading-none cursor-pointer transition-colors",
+                            i === 0 ? "bg-base-900 text-base-100" : "bg-transparent text-base-900 hover:bg-base-900 hover:text-base-100"
+                        ]}
+                    >
+                        {d.name}
+                    </button>
+                ))}
+            </div>
+            <a
+                id="rk-demo-link"
+                href={demos[0].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-12 uppercase tracking-widest underline text-base-900 hover:text-base-700"
+            >
+                Launch Live ↗
+            </a>
+        </div>
+
+        <!-- Stage tabs -->
+        <div class="flex flex-wrap gap-2" id="rk-demo-stages">
+            <button type="button" data-demo-stage="idea" class="font-mono text-12 uppercase tracking-widest px-3.5 py-2 border border-base-900 bg-base-900 text-base-100 cursor-pointer transition-colors">
+                01. The Problem
+            </button>
+            <button type="button" data-demo-stage="prompt" class="font-mono text-12 uppercase tracking-widest px-3.5 py-2 border border-base-900/50 text-base-900 hover:border-base-900 cursor-pointer transition-colors">
+                02. AI Prompt Strategy
+            </button>
+            <button type="button" data-demo-stage="result" class="font-mono text-12 uppercase tracking-widest px-3.5 py-2 border border-base-900/50 text-base-900 hover:border-base-900 cursor-pointer transition-colors">
+                03. Shipped Result
+            </button>
+        </div>
+
+        <!-- Dynamic panel -->
+        <div class="border border-base-900/35 bg-base-200/40 p-5 sm:p-6 min-h-[140px] flex flex-col justify-between gap-4">
+            <span id="rk-demo-meta" class="font-mono text-12 uppercase tracking-widest text-base-700">
+                {demos[0].meta} · STAGE: PROBLEM
+            </span>
+            <p id="rk-demo-body" class="font-mono text-sm sm:text-16 text-base-900 leading-relaxed">
+                {demos[0].idea}
+            </p>
+        </div>
+    </div>
+</Container>
+
+<script define:vars={{ demos }}>
+    document.addEventListener('astro:page-load', () => {
+        const projWrap = document.getElementById('rk-demo-projects');
+        const stageWrap = document.getElementById('rk-demo-stages');
+        const metaEl = document.getElementById('rk-demo-meta');
+        const bodyEl = document.getElementById('rk-demo-body');
+        const linkEl = document.getElementById('rk-demo-link');
+        if (!projWrap || projWrap.getAttribute('data-bound') === 'true') return;
+        projWrap.setAttribute('data-bound', 'true');
+
+        let activeProj = demos[0].id;
+        let activeStage = 'idea';
+
+        const stageLabels = { idea: 'PROBLEM', prompt: 'AI PROMPT STRATEGY', result: 'SHIPPED RESULT' };
+
+        function render() {
+            const d = demos.find((x) => x.id === activeProj) || demos[0];
+            if (metaEl) metaEl.textContent = `${d.meta} · STAGE: ${stageLabels[activeStage]}`;
+            if (bodyEl) bodyEl.textContent = d[activeStage];
+            if (linkEl) linkEl.setAttribute('href', d.url);
+
+            projWrap.querySelectorAll('button').forEach((b) => {
+                const on = b.getAttribute('data-demo-project') === activeProj;
+                b.classList.toggle('bg-base-900', on);
+                b.classList.toggle('text-base-100', on);
+                b.classList.toggle('bg-transparent', !on);
+                b.classList.toggle('text-base-900', !on);
+            });
+
+            stageWrap?.querySelectorAll('button').forEach((b) => {
+                const on = b.getAttribute('data-demo-stage') === activeStage;
+                b.classList.toggle('bg-base-900', on);
+                b.classList.toggle('text-base-100', on);
+                b.classList.toggle('border-base-900', on);
+                b.classList.toggle('border-base-900/50', !on);
+            });
+        }
+
+        projWrap.querySelectorAll('button').forEach((b) => {
+            b.addEventListener('click', () => {
+                activeProj = b.getAttribute('data-demo-project') || demos[0].id;
+                render();
+            });
+        });
+
+        stageWrap?.querySelectorAll('button').forEach((b) => {
+            b.addEventListener('click', () => {
+                activeStage = b.getAttribute('data-demo-stage') || 'idea';
+                render();
+            });
+        });
+    });
+</script>

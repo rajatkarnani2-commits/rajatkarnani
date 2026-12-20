@@ -51,7 +51,7 @@ const works = (await getCollection("works", ({ data }) => !data.isDraft))
 
         <!-- Quick prompt chips -->
         <div class="px-4 py-2.5 border-t border-base-900/20 flex flex-wrap gap-2">
-            {["whoami", "projects", "ai tools", "certs", "experience", "contact"].map((cmd) => (
+            {["whoami", "latest", "stack", "projects", "certs", "qr", "invert", "matrix", "contact"].map((cmd) => (
                 <button
                     type="button"
                     data-cli-cmd={cmd}
@@ -147,7 +147,40 @@ const works = (await getCollection("works", ({ data }) => !data.isDraft))
                 return;
             }
             if (q === 'help') {
-                appendLine(`Commands: whoami · projects · ai tools · certs · skills · experience · posts · resume · contact · clear\nOr search any project by name (e.g. "actuarena", "splitsnap", "varsha", "strike it").`);
+                appendLine(`Commands: whoami · latest · stack · projects · ai tools · certs · skills · experience · posts · resume · github · qr · invert · matrix · contact · clear\nOr search any project by name (e.g. "actuarena", "splitsnap", "varsha", "strike it").`);
+                return;
+            }
+            if (q === 'matrix' || q === 'rain') {
+                const on = window.__rkToggleMatrix ? window.__rkToggleMatrix() : false;
+                appendLine(on ? `Matrix code-rain layer: <span class="font-bold">ONLINE</span> (run "matrix" again to disable).` : `Matrix code-rain layer: <span class="font-bold">OFFLINE</span>.`);
+                return;
+            }
+            if (q === 'invert' || q === 'theme' || q === 'light' || q === 'dark' || q === 'paper') {
+                window.__rkToggleTheme?.();
+                const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+                appendLine(`Theme switched → <span class="font-bold">${isPaper ? 'EDITORIAL PAPER' : 'DARK OBSIDIAN'}</span>.`);
+                return;
+            }
+            if (q === 'qr' || q === 'card' || q === 'vcard') {
+                closeCli();
+                window.__rkOpenQr?.();
+                appendLine(`Opened Digital Event Card &amp; QR modal.`);
+                return;
+            }
+            if (q === 'latest' || q === 'new') {
+                const w = works[0];
+                if (w) {
+                    const live = w.liveSite ? ` · ${link(w.liveSite, 'Launch Live ↗', true)}` : '';
+                    appendLine(`Latest shipped project:\n• ${link(`/works/${w.slug}/`, w.title)} [${w.category} · ${w.period}]${live}`);
+                }
+                return;
+            }
+            if (q === 'stack' || q === 'tech') {
+                appendLine(`Core Tech Stack:\n• AI &amp; Agents: Prompt Engineering, LLMs, Gemini, Claude, ChatGPT, Hugging Face Agents, OCR\n• Web &amp; Edge: Astro, Tailwind v4, React, TypeScript, Cloudflare Workers, GitHub Pages, PWA\n• Backend &amp; Data: Firebase / Firestore, Boolean Sourcing, Data Mining, Excel, KaTeX`);
+                return;
+            }
+            if (q === 'github' || q === 'repos' || q === 'code') {
+                appendLine(`GitHub: ${link('https://github.com/rajatkarnani2-commits', 'github.com/rajatkarnani2-commits', true)}\nLive repo feed is displayed on the Home page under "Live Repos".`);
                 return;
             }
             if (q.includes('resume') || q.includes('cv') || q.includes('pdf')) {

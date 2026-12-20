@@ -1,0 +1,47 @@
+---
+// Minimal ↑ TOP button that fades in after scrolling down long pages
+---
+
+<button
+    type="button"
+    id="rk-back-to-top"
+    transition:persist
+    aria-label="Scroll back to top"
+    class="fixed bottom-16 right-4 sm:bottom-16 sm:right-5 z-40 border-2 border-base-900/75 bg-base-100/95 backdrop-blur-md px-3 py-1.5 font-mono text-12 uppercase tracking-wider text-base-900 hover:bg-base-900 hover:text-base-100 opacity-0 translate-y-3 pointer-events-none transition-all duration-250 cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
+>
+    ↑ TOP
+</button>
+
+<script>
+    function setupBackToTop() {
+        const win = window as any;
+        const sync = () => {
+            const btn = document.getElementById('rk-back-to-top');
+            if (!btn) return;
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const show = docH > 400 && window.scrollY > Math.max(320, docH * 0.35);
+            btn.classList.toggle('opacity-0', !show);
+            btn.classList.toggle('translate-y-3', !show);
+            btn.classList.toggle('pointer-events-none', !show);
+            btn.classList.toggle('opacity-100', show);
+            btn.classList.toggle('translate-y-0', show);
+        };
+
+        const btn = document.getElementById('rk-back-to-top');
+        if (btn && btn.getAttribute('data-bound') !== 'true') {
+            btn.setAttribute('data-bound', 'true');
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        if (!win.__rkTopBound) {
+            win.__rkTopBound = true;
+            window.addEventListener('scroll', sync, { passive: true });
+            window.addEventListener('resize', sync, { passive: true });
+        }
+        sync();
+    }
+
+    document.addEventListener('astro:page-load', setupBackToTop);
+</script>

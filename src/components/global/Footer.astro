@@ -43,13 +43,20 @@ const navigation = [
                     ))
                 }
             </ul>
-            <div class="pt-2">
+            <div class="pt-2 flex flex-wrap gap-2 justify-center md:justify-start">
                 <button
                     type="button"
                     data-copy-email={profile.email}
                     class="font-mono text-12 border border-base-900/50 px-3 py-1.5 text-base-900 hover:bg-base-900 hover:text-base-100 cursor-pointer transition-colors max-w-full break-all sm:break-normal"
                 >
                     COPY EMAIL: {profile.email}
+                </button>
+                <button
+                    type="button"
+                    data-open-qr
+                    class="font-mono text-12 border border-base-900/50 px-3 py-1.5 text-base-900 hover:bg-base-900 hover:text-base-100 cursor-pointer transition-colors whitespace-nowrap"
+                >
+                    QR CARD
                 </button>
             </div>
         </div>

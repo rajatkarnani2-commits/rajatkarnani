@@ -1,0 +1,187 @@
+---
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import Link from "../../elements/Link.astro";
+
+// Static fallback repos so the feed always renders instantly (and hydrates live from GitHub API)
+const fallbackRepos = [
+    {
+        name: "rajatkarnani",
+        desc: "Minimal monochrome AI-Grunge portfolio built with Astro, Tailwind v4, Cloudflare Workers & GitHub Pages.",
+        lang: "Astro",
+        url: "https://github.com/rajatkarnani2-commits/rajatkarnani",
+        pushed: "Live"
+    },
+    {
+        name: "actuarena",
+        desc: "Free, zero-upload AI mock test arena for IAI & IFoA actuarial exams with 2025 Red Edition isolation.",
+        lang: "TypeScript",
+        url: "https://actuarena.pages.dev/",
+        pushed: "Shipped"
+    },
+    {
+        name: "splitsnap",
+        desc: "Fair-share expense & multi-stop cab route splitter with integer-paise math, OCR & Hinglish voice.",
+        lang: "React",
+        url: "https://splitsnapp.pages.dev/",
+        pushed: "Shipped"
+    },
+    {
+        name: "Varsha-Impex",
+        desc: "Full-stack wholesale e-commerce platform with catalog, PDF orders, WhatsApp integration & admin portal.",
+        lang: "JavaScript",
+        url: "https://varsha-impex.pages.dev/",
+        pushed: "Shipped"
+    },
+    {
+        name: "Sincerity",
+        desc: "AI Accountability Coach Android app that intercepts missed tasks and intelligently reschedules them.",
+        lang: "Mobile",
+        url: "https://github.com/rajatkarnani2-commits/Sincerity",
+        pushed: "v1.0.0"
+    },
+    {
+        name: "Health-Tracker",
+        desc: "Track-It calorie & nutrition tracker featuring 150+ everyday Indian foods and macro analytics.",
+        lang: "Mobile",
+        url: "https://github.com/rajatkarnani2-commits",
+        pushed: "Shipped"
+    }
+];
+---
+
+<Container variant={'xl'} class="gap-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2">
+            <Text variant={'xsm'} class="text-base-700 uppercase tracking-[0.25em]">
+                [ TELEMETRY // GITHUB SHIPPING FEED ]
+            </Text>
+            <Heading tagName="h2" tagSize="h2">Live Repos</Heading>
+        </div>
+        <div class="flex items-center gap-3">
+            <span id="rk-gh-status" class="font-mono text-12 uppercase tracking-widest text-base-700 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-base-900 animate-pulse"></span>
+                @rajatkarnani2-commits
+            </span>
+        </div>
+    </div>
+
+    <div
+        id="rk-gh-grid"
+        data-no-type
+        class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+    >
+        {fallbackRepos.map((repo) => (
+            <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-reveal-item
+                data-tilt
+                class="group border-2 border-base-900/75 bg-base-100/55 backdrop-blur-sm p-5 flex flex-col justify-between gap-4 hover:border-base-900 transition-colors overflow-hidden"
+            >
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-12 uppercase tracking-widest text-base-700 truncate">
+                            {repo.lang}
+                        </span>
+                        <span class="font-mono text-12 text-base-700 shrink-0">
+                            {repo.pushed}
+                        </span>
+                    </div>
+                    <h3 class="font-grunge uppercase text-32 text-base-900 leading-tight tracking-wider group-hover:underline break-words">
+                        {repo.name}
+                    </h3>
+                    <p class="font-mono text-12 text-base-800 leading-relaxed line-clamp-3">
+                        {repo.desc}
+                    </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-base-900/20 pt-3 font-mono text-12 text-base-900">
+                    <span class="uppercase tracking-wider">Inspect ↗</span>
+                    <span class="text-base-700">PUBLIC</span>
+                </div>
+            </a>
+        ))}
+    </div>
+
+    <div class="flex justify-center">
+        <Link variant={'button'} href="https://github.com/rajatkarnani2-commits" newWindow>
+            View GitHub Profile →
+        </Link>
+    </div>
+</Container>
+
+<script>
+    async function hydrateGitHubFeed() {
+        const grid = document.getElementById('rk-gh-grid');
+        const status = document.getElementById('rk-gh-status');
+        if (!grid || grid.getAttribute('data-loaded') === 'true') return;
+        grid.setAttribute('data-loaded', 'true');
+
+        try {
+            const res = await fetch(
+                'https://api.github.com/users/rajatkarnani2-commits/repos?sort=pushed&per_page=6',
+                { headers: { Accept: 'application/vnd.github+json' } }
+            );
+            if (!res.ok) return;
+            const repos = await res.json();
+            if (!Array.isArray(repos) || repos.length === 0) return;
+
+            const fmtDate = (iso: string) => {
+                try {
+                    return new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+                } catch {
+                    return 'Recent';
+                }
+            };
+
+            const esc = (s: string) =>
+                String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            grid.innerHTML = repos
+                .slice(0, 6)
+                .map((r: any) => {
+                    const name = esc(r.name);
+                    const desc = esc(r.description || 'Active repository shipped by Rajat Karnani.');
+                    const lang = esc(r.language || 'Code');
+                    const stars = Number(r.stargazers_count || 0);
+                    const href = esc(r.homepage && r.homepage.startsWith('http') ? r.homepage : r.html_url);
+                    return `
+                        <a
+                            href="${href}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-tilt
+                            class="group border-2 border-base-900/75 bg-base-100/55 backdrop-blur-sm p-5 flex flex-col justify-between gap-4 hover:border-base-900 transition-colors overflow-hidden"
+                        >
+                            <div class="flex flex-col gap-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-12 uppercase tracking-widest text-base-700 truncate">${lang}</span>
+                                    <span class="font-mono text-12 text-base-700 shrink-0">${fmtDate(r.pushed_at)}</span>
+                                </div>
+                                <h3 class="font-grunge uppercase text-32 text-base-900 leading-tight tracking-wider group-hover:underline break-words">${name}</h3>
+                                <p class="font-mono text-12 text-base-800 leading-relaxed line-clamp-3">${desc}</p>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-base-900/20 pt-3 font-mono text-12 text-base-900">
+                                <span class="uppercase tracking-wider">Open ↗</span>
+                                <span class="text-base-700">${stars > 0 ? `★ ${stars}` : 'LIVE'}</span>
+                            </div>
+                        </a>
+                    `;
+                })
+                .join('');
+
+            if (status) {
+                status.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-base-900 animate-pulse"></span> SYNCED LIVE · GITHUB API`;
+            }
+
+            // Re-bind 3D tilt sheen on fresh cards
+            document.dispatchEvent(new CustomEvent('rk:rebind-tilt'));
+        } catch {
+            // Keep graceful static fallback silently
+        }
+    }
+
+    document.addEventListener('astro:page-load', hydrateGitHubFeed);
+</script>

@@ -1,0 +1,135 @@
+---
+import { Image } from "astro:assets";
+import qrSvg from "../../assets/ui/portfolio-qr.svg";
+import { profile } from "../../data/portfolio";
+---
+
+<!-- Digital Event Card & Scannable QR Modal (triggered from Hero/Contact/Footer/`> qr`) -->
+<div
+    id="rk-qr-overlay"
+    transition:persist
+    role="dialog"
+    aria-modal="true"
+    aria-label="Rajat Karnani Digital Event Card"
+    class="hidden fixed inset-0 z-[105] bg-base-100/85 backdrop-blur-md items-center justify-center p-4"
+>
+    <div class="w-full max-w-sm border-2 border-base-900 bg-base-100 p-6 flex flex-col gap-5 shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+        <div class="flex items-center justify-between border-b-2 border-base-900/25 pb-3">
+            <span class="font-mono text-12 uppercase tracking-[0.2em] text-base-700">DIGITAL ID // 2026</span>
+            <button
+                type="button"
+                id="rk-qr-close"
+                aria-label="Close Digital Card"
+                class="font-mono text-12 uppercase border border-base-900/60 px-2 py-0.5 text-base-900 hover:bg-base-900 hover:text-base-100 cursor-pointer"
+            >
+                ESC
+            </button>
+        </div>
+
+        <div class="flex flex-col items-center text-center gap-4">
+            <div class="p-3 bg-white border-2 border-base-900">
+                <Image
+                    src={qrSvg}
+                    alt="Scan to open Rajat Karnani's portfolio"
+                    class="w-44 h-44 block"
+                    loading="eager"
+                />
+            </div>
+            <div class="flex flex-col gap-1">
+                <p class="font-grunge uppercase text-40 text-base-900 leading-none tracking-wider">
+                    {profile.name}
+                </p>
+                <p class="font-mono text-12 uppercase tracking-widest text-base-700">
+                    AI &amp; Tech Builder · Kolkata, IN
+                </p>
+                <p class="font-mono text-12 text-base-800 mt-1 break-all">
+                    rajatkarnani2-commits.github.io/rajatkarnani/
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5 border-t border-base-900/20 pt-4">
+            <button
+                type="button"
+                id="rk-vcard-btn"
+                class="w-full font-grunge text-24 uppercase tracking-wider px-5 py-2.5 bg-base-900 text-base-100 border-2 border-base-900 hover:bg-transparent hover:text-base-900 cursor-pointer transition-colors leading-none"
+            >
+                Save Contact (.VCF) ↓
+            </button>
+            <button
+                type="button"
+                data-copy-email={profile.email}
+                class="w-full font-mono text-12 uppercase tracking-wider px-4 py-2 border border-base-900/60 text-base-900 hover:bg-base-900 hover:text-base-100 cursor-pointer transition-colors"
+            >
+                Copy Email: {profile.email}
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setupQrCard() {
+        const win = window as any;
+        const overlay = document.getElementById('rk-qr-overlay');
+        const closeBtn = document.getElementById('rk-qr-close');
+        const vcardBtn = document.getElementById('rk-vcard-btn');
+
+        const openQr = () => {
+            overlay?.classList.remove('hidden');
+            overlay?.classList.add('flex');
+        };
+        const closeQr = () => {
+            overlay?.classList.add('hidden');
+            overlay?.classList.remove('flex');
+        };
+
+        win.__rkOpenQr = openQr;
+
+        document.querySelectorAll<HTMLElement>('[data-open-qr]').forEach((btn) => {
+            if (btn.dataset.qrBound === 'true') return;
+            btn.dataset.qrBound = 'true';
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openQr();
+            });
+        });
+
+        if (win.__rkQrCoreBound) return;
+        win.__rkQrCoreBound = true;
+
+        closeBtn?.addEventListener('click', closeQr);
+        overlay?.addEventListener('click', (e) => {
+            if (e.target === overlay) closeQr();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeQr();
+        });
+
+        // Generate clean privacy-safe vCard (.vcf) without exposing personal mobile number
+        vcardBtn?.addEventListener('click', () => {
+            const vcf = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Karnani;Rajat;;;',
+                'FN:Rajat Karnani',
+                'TITLE:AI & Technology Builder | Data & Analytics Explorer',
+                'EMAIL;TYPE=INTERNET:rajatkarnani2@gmail.com',
+                'URL:https://rajatkarnani2-commits.github.io/rajatkarnani/',
+                'NOTE:LinkedIn: https://www.linkedin.com/in/rajat-karnani-056569359 | GitHub: https://github.com/rajatkarnani2-commits',
+                'ADR;TYPE=HOME:;;Kolkata;;West Bengal;;India',
+                'END:VCARD',
+            ].join('\r\n');
+            const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Rajat-Karnani.vcf';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+    }
+
+    document.addEventListener('astro:page-load', setupQrCard);
+</script>

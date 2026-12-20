@@ -14,9 +14,20 @@ const navLinks = [
 ---
 
 <nav class="flex justify-between items-center h-[72px] px-5 sm:px-8 md:px-10 fixed top-0 right-0 left-0 z-50 bg-base-100/85 backdrop-blur-md border-b border-base-900/15">
-    <a href="/" class="font-grunge text-32 tracking-wider text-base-900 hover:text-base-700 leading-none shrink-0 whitespace-nowrap">
-        RK<span class="text-base-600">.</span>
-    </a>
+    <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+        <a href="/" class="font-grunge text-32 tracking-wider text-base-900 hover:text-base-700 leading-none shrink-0 whitespace-nowrap">
+            RK<span class="text-base-600">.</span>
+        </a>
+        <button
+            type="button"
+            id="rk-theme-toggle"
+            aria-label="Toggle dark and paper theme"
+            title="Switch Dark / Paper theme"
+            class="font-mono text-12 uppercase tracking-wider border border-base-900/50 hover:border-base-900 px-2 py-1 text-base-900 hover:bg-base-900 hover:text-base-100 cursor-pointer transition-colors leading-none whitespace-nowrap"
+        >
+            ◐ <span id="rk-theme-label" class="hidden sm:inline">DARK</span>
+        </button>
+    </div>
     <!-- Desktop Nav (lg+ avoids wrapping/crowding on tablets & split-screen laptops) -->
     <ul class="hidden lg:flex items-center gap-5 xl:gap-7">
         {
@@ -130,4 +141,46 @@ const navLinks = [
     }
 
     document.addEventListener('astro:page-load', setupMobileNav);
+
+    function setupThemeToggle() {
+        const root = document.documentElement;
+        const btn = document.getElementById('rk-theme-toggle');
+        const label = document.getElementById('rk-theme-label');
+
+        const syncLabel = () => {
+            const isPaper = root.getAttribute('data-theme') === 'paper';
+            if (label) label.textContent = isPaper ? 'PAPER' : 'DARK';
+        };
+
+        // Re-apply persisted theme across View Transitions
+        try {
+            if (localStorage.getItem('rk_theme') === 'paper') {
+                root.setAttribute('data-theme', 'paper');
+            } else {
+                root.removeAttribute('data-theme');
+            }
+        } catch {}
+        syncLabel();
+
+        if (!btn || btn.getAttribute('data-theme-bound') === 'true') return;
+        btn.setAttribute('data-theme-bound', 'true');
+        btn.addEventListener('click', () => {
+            const nextPaper = root.getAttribute('data-theme') !== 'paper';
+            if (nextPaper) {
+                root.setAttribute('data-theme', 'paper');
+                try { localStorage.setItem('rk_theme', 'paper'); } catch {}
+            } else {
+                root.removeAttribute('data-theme');
+                try { localStorage.setItem('rk_theme', 'dark'); } catch {}
+            }
+            syncLabel();
+            window.dispatchEvent(new CustomEvent('rk:theme-changed'));
+        });
+    }
+
+    (window as any).__rkToggleTheme = function () {
+        document.getElementById('rk-theme-toggle')?.click();
+    };
+
+    document.addEventListener('astro:page-load', setupThemeToggle);
 </script>

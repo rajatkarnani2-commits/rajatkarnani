@@ -10,6 +10,8 @@ import Footer from "../components/global/Footer.astro";
 import CommandPalette from "../components/global/CommandPalette.astro";
 import MotionFX from "../components/global/MotionFX.astro";
 import BootAndToast from "../components/global/BootAndToast.astro";
+import QrCard from "../components/global/QrCard.astro";
+import BackToTop from "../components/global/BackToTop.astro";
 
 // assets
 import bg from "../assets/images/bg.jpg";
@@ -34,11 +36,19 @@ const { title, description, titleTemplate, siteName, ogImage, twitterSite, theme
 		{...seoProps}
 	/>
 	<body class="bg-base-100 text-base-900 box-border overflow-x-clip min-h-dvh">
+		<!-- Pre-paint theme restore so paper mode never flashes dark on reload -->
+		<script is:inline>
+			try {
+				if (localStorage.getItem('rk_theme') === 'paper') {
+					document.documentElement.setAttribute('data-theme', 'paper');
+				}
+			} catch (e) {}
+		</script>
 		<!-- Dedicated fixed dark background layer (fixes Android/iOS bg-fixed white bottom gap while scrolling) -->
 		<div
 			aria-hidden="true"
 			style={`background-image: url(${backgroundImage.src})`}
-			class="rk-bg-fixed -z-10 bg-base-100 bg-cover bg-center bg-no-repeat"
+			class="rk-bg-fixed rk-bg-photo -z-10 bg-base-100 bg-cover bg-center bg-no-repeat"
 		></div>
 		<!-- Background noise effect -->
 		<div aria-hidden="true" class="noise-[67,22,25] rk-bg-fixed z-0"></div>
@@ -53,6 +63,8 @@ const { title, description, titleTemplate, siteName, ogImage, twitterSite, theme
 			<Footer />
 		</Wrapper>
 		<CommandPalette />
+		<QrCard />
+		<BackToTop />
 		<BootAndToast />
 	</body>
 </html>
