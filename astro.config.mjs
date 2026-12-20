@@ -9,6 +9,7 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: "Road Rage",
       cssVariable: "--font-grunge",
+      display: "block",
       fallbacks: ["system-ui"]
     },
     {

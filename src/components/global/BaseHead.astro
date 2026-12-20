@@ -8,7 +8,7 @@ import Seo, { type Props as SEOProps } from "../../components/global/Seo.astro";
 
 const SITE_NAME    = "Rajat Karnani";
 const TITLE_TMPL   = "%s | Rajat Karnani";
-const DEFAULT_OG   = "/og-banner.jpg";
+const DEFAULT_OG   = "/og-preview.jpg";
 const TWITTER_SITE = "@rajatkarnani2";
 const THEME_COLOR  = "#111111";
 const LOCALE       = "en_US";
@@ -34,8 +34,8 @@ const {
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link rel="sitemap" href="/sitemap-index.xml" />
-	<Font cssVariable="--font-grunge" />
-	<Font cssVariable="--font-mono" />
+	<Font cssVariable="--font-grunge" preload />
+	<Font cssVariable="--font-mono" preload={[{ weight: 400, style: "normal" }, { weight: 700, style: "normal" }]} />
 	<ClientRouter />
 	<meta name="generator" content={Astro.generator} />
 	<Seo
