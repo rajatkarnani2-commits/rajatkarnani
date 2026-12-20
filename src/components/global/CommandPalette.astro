@@ -70,7 +70,7 @@ const works = (await getCollection("works", ({ data }) => !data.isDraft))
                 type="text"
                 autocomplete="off"
                 placeholder="Ask anything... e.g. 'open actuarena', 'certs', 'contact'"
-                class="w-full bg-transparent font-mono text-sm text-base-900 outline-none placeholder:text-base-600"
+                class="w-full bg-transparent font-mono text-[16px] sm:text-sm text-base-900 outline-none placeholder:text-base-600"
             />
             <button
                 type="submit"
@@ -88,7 +88,7 @@ const works = (await getCollection("works", ({ data }) => !data.isDraft))
     id="rk-cli-fab"
     transition:persist
     aria-label="Open interactive AI terminal"
-    class="fixed bottom-5 right-5 z-40 border-2 border-base-900 bg-base-100/90 backdrop-blur-md px-3.5 py-2 flex items-center gap-2 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors cursor-pointer shadow-[0_8px_28px_rgba(0,0,0,0.6)]"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 border-2 border-base-900 bg-base-100/95 backdrop-blur-md px-3 sm:px-3.5 py-2 flex items-center gap-2 text-base-900 hover:bg-base-900 hover:text-base-100 transition-colors cursor-pointer shadow-[0_8px_28px_rgba(0,0,0,0.6)]"
 >
     <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
     <span class="font-mono text-12 font-semibold uppercase tracking-wider whitespace-nowrap">&gt;_ ASK RK</span>

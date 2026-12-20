@@ -46,11 +46,27 @@
     --breakpoint-xl: 1440px;
 }
 
-/* Global safe overflow so rotating cores & brush fonts never trigger horizontal scroll */
+/* Global safe overflow + dark color-scheme so mobile overscroll, URL-bar collapse, and scrollbars never flash white */
 html,
 body {
     overflow-x: clip;
     max-width: 100%;
+    background-color: oklch(14% 0.004 49.25);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Dedicated fixed background layer class: covers largest mobile viewport so collapsing URL bars never expose white */
+.rk-bg-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100vh;
+    height: 100lvh;
+    width: 100%;
+    pointer-events: none;
 }
 
 /* Smooth scroll fade-in / fade-out reveal */

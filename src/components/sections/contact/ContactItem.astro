@@ -10,13 +10,13 @@ import Text from "../../elements/Text.astro";
 const { title, contact } = Astro.props;
 ---
 
-<div class="border-2 border-base-900 p-4 flex flex-col gap-4 w-full">
-    <div class="flex justify-between">
-        <Text variant={'lg'}>{title}</Text>
-        <Image src={symbol} alt="UI Symbol" />
+<div class="border-2 border-base-900 p-4 flex flex-col gap-4 w-full min-w-0">
+    <div class="flex justify-between items-center gap-3">
+        <Text variant={'lg'} class="min-w-0">{title}</Text>
+        <Image src={symbol} alt="" class="shrink-0" />
     </div>
     <div class="h-px w-full border border-base-900"></div>
-    <div>
-        <Text variant={'sm'}>{contact}</Text>
+    <div class="min-w-0">
+        <Text variant={'sm'} class="break-words [overflow-wrap:anywhere]">{contact}</Text>
     </div>
 </div>

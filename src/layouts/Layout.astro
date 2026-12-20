@@ -21,7 +21,7 @@ const { title, description, titleTemplate, siteName, ogImage, twitterSite, theme
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth bg-base-100">
 	<BaseHead
 		title={title}
 		description={description}
@@ -33,10 +33,16 @@ const { title, description, titleTemplate, siteName, ogImage, twitterSite, theme
 		locale={locale}
 		{...seoProps}
 	/>
-	<body style={`background-image: url(${backgroundImage.src})`} class="bg-cover bg-center bg-no-repeat bg-fixed box-border overflow-x-clip">
+	<body class="bg-base-100 text-base-900 box-border overflow-x-clip min-h-dvh">
+		<!-- Dedicated fixed dark background layer (fixes Android/iOS bg-fixed white bottom gap while scrolling) -->
+		<div
+			aria-hidden="true"
+			style={`background-image: url(${backgroundImage.src})`}
+			class="rk-bg-fixed -z-10 bg-base-100 bg-cover bg-center bg-no-repeat"
+		></div>
 		<!-- Background noise effect -->
-		<div class="noise-[67,22,25] fixed inset-0 pointer-events-none z-0"></div>
-		<!-- Unified Motion Suite (neural canvas, scroll rail, reticle cursor, scramble, tilt, count-up, fade reveal) -->
+		<div aria-hidden="true" class="noise-[67,22,25] rk-bg-fixed z-0"></div>
+		<!-- Unified Motion Suite (neural canvas, reticle cursor, scramble, tilt, count-up, fade reveal, typewriter) -->
 		<MotionFX />
 		<!-- Wrapper component to keep all content above noise & neural canvas -->
 		<Wrapper>
