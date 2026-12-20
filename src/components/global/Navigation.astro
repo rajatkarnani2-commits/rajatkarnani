@@ -13,11 +13,11 @@ const navLinks = [
 ];
 ---
 
-<nav class="flex justify-between items-center h-[72px] px-5 sm:px-8 md:px-10 fixed top-0 right-0 left-0 z-50 bg-base-100/80 backdrop-blur-md border-b border-base-900/15">
+<nav class="flex justify-between items-center h-[72px] px-5 sm:px-8 md:px-10 fixed top-0 right-0 left-0 z-50 bg-base-100/85 backdrop-blur-md border-b border-base-900/15">
     <a href="/" class="font-grunge text-32 tracking-wider text-base-900 hover:text-base-700 leading-none shrink-0 whitespace-nowrap">
         RK<span class="text-base-600">.</span>
     </a>
-    <!-- Desktop Nav (lg+ avoids wrapping/crowding on tablets & narrow laptops) -->
+    <!-- Desktop Nav (lg+ avoids wrapping/crowding on tablets & split-screen laptops) -->
     <ul class="hidden lg:flex items-center gap-5 xl:gap-7">
         {
             navLinks.map((link, index) => (
@@ -27,51 +27,107 @@ const navLinks = [
             ))
         }
     </ul>
-    <!-- Mobile & Tablet Nav -->
-    <div class="lg:hidden">
-        <button id="open-nav" aria-label="Open Navigation" class="cursor-pointer p-1.5 text-base-900 border-2 border-base-900 bg-base-100/80">
-            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-        </button>
-        <div class="hidden fixed inset-0 bg-base-100/98 backdrop-blur-md z-50" id="mobile-nav">
-            <div class="flex flex-col items-center justify-center h-full">
-                <button id="close-nav" aria-label="Close Navigation" class="cursor-pointer absolute top-5 right-5 text-base-900 border-2 border-base-900 p-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <line x1="18" y1="6" x2="6" y2="18" />
-                        <line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
-                </button>
-                <ul class="flex flex-col p-6 gap-6 text-center">
-                    {
-                        navLinks.map((link, index) => (
-                            <li><Link href={link.href} variant={'nav'} class="text-32 tracking-wider">{index + 1}. {link.title}</Link></li>
-                        ))
-                    }
-                </ul>
-            </div>
-        </div>
-    </div>
+    <!-- Mobile & Split-Screen Toggle -->
+    <button
+        type="button"
+        id="open-nav"
+        aria-label="Open Navigation"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        class="lg:hidden cursor-pointer p-1.5 text-base-900 border-2 border-base-900 bg-base-100/90 shrink-0"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+    </button>
 </nav>
 
+<!-- IMPORTANT: kept OUTSIDE <nav> so backdrop-blur-md never traps fixed inset-0 inside the 72px header! -->
+<div
+    id="mobile-nav"
+    class="hidden fixed inset-0 h-dvh w-full bg-base-100/98 backdrop-blur-md z-[90] overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site Navigation"
+>
+    <div class="relative min-h-full w-full flex flex-col items-center justify-center px-6 py-20">
+        <button
+            type="button"
+            id="close-nav"
+            aria-label="Close Navigation"
+            class="cursor-pointer fixed top-5 right-5 text-base-900 border-2 border-base-900 bg-base-100 p-1.5 z-10"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+        <ul class="flex flex-col items-center gap-4 sm:gap-5 text-center">
+            {
+                navLinks.map((link, index) => (
+                    <li>
+                        <Link href={link.href} variant={'nav'} class="text-24 sm:text-32 tracking-wider whitespace-nowrap">
+                            {index + 1}. {link.title}
+                        </Link>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</div>
+
 <script>
-    document.addEventListener('astro:page-load', () => {
-        const mobileNav = document.querySelector('#mobile-nav');
-        const openBtn = document.querySelector('#open-nav');
-        const closeBtn = document.querySelector('#close-nav');
-        if (!openBtn || openBtn.getAttribute('data-bound') === 'true') return;
+    function setupMobileNav() {
+        const mobileNav = document.getElementById('mobile-nav');
+        const openBtn = document.getElementById('open-nav');
+        const closeBtn = document.getElementById('close-nav');
+        if (!openBtn || !mobileNav || openBtn.getAttribute('data-bound') === 'true') return;
         openBtn.setAttribute('data-bound', 'true');
 
-        openBtn.addEventListener("click", () => {
-            mobileNav?.classList.remove('hidden');
+        const setOpen = (open: boolean) => {
+            mobileNav.classList.toggle('hidden', !open);
+            openBtn.setAttribute('aria-expanded', String(open));
+            document.body.style.overflow = open ? 'hidden' : '';
+        };
+
+        // Always start closed on route changes
+        setOpen(false);
+
+        openBtn.addEventListener('click', () => setOpen(true));
+        closeBtn?.addEventListener('click', () => setOpen(false));
+        mobileNav.querySelectorAll('a').forEach((a) => {
+            a.addEventListener('click', () => setOpen(false));
         });
-        closeBtn?.addEventListener("click", () => {
-            mobileNav?.classList.add('hidden');
-        });
-        mobileNav?.querySelectorAll('a').forEach((a) => {
-            a.addEventListener("click", () => mobileNav.classList.add('hidden'));
-        });
-    });
+
+        const win = window as any;
+        if (!win.__rkNavKeyBound) {
+            win.__rkNavKeyBound = true;
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const mn = document.getElementById('mobile-nav');
+                    const ob = document.getElementById('open-nav');
+                    if (mn && !mn.classList.contains('hidden')) {
+                        mn.classList.add('hidden');
+                        ob?.setAttribute('aria-expanded', 'false');
+                        document.body.style.overflow = '';
+                    }
+                }
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1200) {
+                    const mn = document.getElementById('mobile-nav');
+                    const ob = document.getElementById('open-nav');
+                    if (mn && !mn.classList.contains('hidden')) {
+                        mn.classList.add('hidden');
+                        ob?.setAttribute('aria-expanded', 'false');
+                        document.body.style.overflow = '';
+                    }
+                }
+            }, { passive: true });
+        }
+    }
+
+    document.addEventListener('astro:page-load', setupMobileNav);
 </script>
