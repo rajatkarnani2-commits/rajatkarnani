@@ -142,7 +142,7 @@ export const posts: Post[] = [
     title: "ActuArena — Zero-Upload AI Mock Test Arena for IAI & IFoA",
     excerpt: "Built a free AI mock test arena tailored for IAI (India) and IFoA (UK) candidates across CM1, CM2, CS1, CS2, CB1, and CB2 — featuring strict 2025 Red Edition table isolation, realistic exam clock pacing (~2.25 mins/mark), auto-submit timer, deterministic sign-strict grading, and post-submit KaTeX derivations.",
     tags: ["#ActuArena", "#IAI", "#IFoA", "#EdTech", "#BuildInPublic"],
-    url: "https://lnkd.in/gxdp959v",
+    url: "https://actuarena.pages.dev/",
     ctaLabel: "Try ActuArena →"
   },
   {
@@ -166,7 +166,7 @@ export const posts: Post[] = [
     title: "Strike It — Real-Time Online Multiplayer Tic-Tac-Toe",
     excerpt: "Upgraded offline Tic-Tac-Toe into real-time cross-device multiplayer with instant 4-character room codes, local pass-and-play, customizable win targets (3, 5, 10, 15), match history, and a sleek dark-mode Android UI.",
     tags: ["#IndieGameDev", "#AndroidDev", "#Multiplayer", "#BuildInPublic"],
-    url: "https://lnkd.in/dqQAnRSR",
+    url: "https://drive.google.com/file/d/1cPfTcd0WixnVQAf7MDL5XMfuowgUvlrB/view",
     ctaLabel: "Download APK →"
   },
   {

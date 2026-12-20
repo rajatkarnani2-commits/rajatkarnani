@@ -7,7 +7,7 @@ services: "Full-Stack Web App, Admin Portal, PDF Orders"
 year: "2026"
 period: "Jun 2026"
 featuredImage: "./images/varsha-impex-ecommerce/cover.svg"
-liveSite: "https://tinyurl.com/impexvarsha"
+liveSite: "https://varsha-impex.pages.dev/"
 liveLabel: "View Live"
 tags: ["Firebase", "JavaScript", "E-Commerce", "Admin Portal"]
 description: "Complete wholesale e-commerce platform for a Kolkata family business dealing in umbrellas, raincoats, and hosiery \u2014 with catalog, cart, PDF orders, WhatsApp integration, admin portal, and role-based access."

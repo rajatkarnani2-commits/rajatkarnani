@@ -7,7 +7,7 @@ services: "Real-Time Multiplayer, Room Codes, Android APK"
 year: "2026"
 period: "Nov 2026"
 featuredImage: "./images/strike-it/cover.svg"
-liveSite: "https://lnkd.in/dqQAnRSR"
+liveSite: "https://drive.google.com/file/d/1cPfTcd0WixnVQAf7MDL5XMfuowgUvlrB/view"
 liveLabel: "Download APK"
 tags: ["Android", "Multiplayer", "Game Dev", "Dark UI"]
 isFeatured: false

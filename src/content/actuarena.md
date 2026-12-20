@@ -7,7 +7,7 @@ services: "AI Exam Engine, Timed Arena, KaTeX Derivations"
 year: "2026"
 period: "Dec 2026"
 featuredImage: "./images/actuarena/cover.svg"
-liveSite: "https://lnkd.in/gxdp959v"
+liveSite: "https://actuarena.pages.dev/"
 liveLabel: "Try ActuArena"
 tags: ["AI", "EdTech", "IAI", "IFoA", "KaTeX"]
 isFeatured: true
