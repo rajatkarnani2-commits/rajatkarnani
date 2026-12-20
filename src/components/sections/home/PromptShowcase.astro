@@ -226,7 +226,10 @@ const demos = [
                 const on = b.getAttribute('data-demo-stage') === activeStage;
                 b.classList.toggle('bg-base-900', on);
                 b.classList.toggle('text-base-100', on);
+                b.classList.toggle('font-bold', on);
                 b.classList.toggle('border-base-900', on);
+                b.classList.toggle('bg-transparent', !on);
+                b.classList.toggle('text-base-900', !on);
                 b.classList.toggle('border-base-900/50', !on);
             });
         }
