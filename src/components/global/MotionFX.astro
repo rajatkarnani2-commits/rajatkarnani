@@ -5,9 +5,8 @@
 // 3. 3D Perspective Tilt + Cursor Spotlight Sheen
 // 4. Animated Stat Count-Up
 // 5. Scroll Fade-In / Fade-Out Reveal
-// 6. Custom Precision Reticle Cursor (desktop fine-pointer only)
-// 7. Live Scroll-Triggered Typewriter Text
-// 8. Permanent Monochrome Matrix Code Rain (persists across View Transitions)
+// 6. Live Scroll-Triggered Typewriter Text
+// 7. Permanent Monochrome Matrix Code Rain (persists across View Transitions)
 ---
 
 <!-- 1. Background Neural Constellation Canvas (persistent across page transitions) -->
@@ -25,20 +24,6 @@
     aria-hidden="true"
     class="fixed inset-0 z-[6] pointer-events-none w-full h-full opacity-[0.22] print:hidden"
 ></canvas>
-
-<!-- Custom Precision Reticle Cursor (desktop pointer:fine only) -->
-<div
-    id="rk-cursor-ring"
-    transition:persist
-    aria-hidden="true"
-    class="rk-cursor rk-cursor-ring fixed top-0 left-0 z-[120] pointer-events-none hidden"
-></div>
-<div
-    id="rk-cursor-dot"
-    transition:persist
-    aria-hidden="true"
-    class="rk-cursor rk-cursor-dot fixed top-0 left-0 z-[120] pointer-events-none hidden"
-></div>
 
 <script>
     const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -152,55 +137,6 @@
             requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
-    }
-
-    /* =====================================================================
-       Custom Precision Reticle Cursor (desktop only)
-       ===================================================================== */
-    function initCursor() {
-        if (REDUCE_MOTION || !FINE_POINTER) return;
-        const win = window as any;
-        if (win.__rkCursorRunning) return;
-        const ring = document.getElementById('rk-cursor-ring');
-        const dot = document.getElementById('rk-cursor-dot');
-        if (!ring || !dot) return;
-
-        win.__rkCursorRunning = true;
-        ring.classList.remove('hidden');
-        dot.classList.remove('hidden');
-
-        let tx = -100, ty = -100;
-        let rx = -100, ry = -100;
-
-        window.addEventListener('pointermove', (e) => {
-            tx = e.clientX;
-            ty = e.clientY;
-            dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
-
-            const target = e.target as HTMLElement | null;
-            const isTextInput = !!target?.closest('input, textarea, select');
-            const isInteractive = !!target?.closest('a, button, [data-tilt]');
-
-            ring.classList.toggle('is-hidden', isTextInput);
-            dot.classList.toggle('is-hidden', isTextInput);
-            ring.classList.toggle('is-active', isInteractive && !isTextInput);
-        }, { passive: true });
-
-        document.addEventListener('pointerleave', () => {
-            ring.classList.add('is-hidden');
-            dot.classList.add('is-hidden');
-        });
-
-        window.addEventListener('pointerdown', () => ring.classList.add('is-pressed'));
-        window.addEventListener('pointerup', () => ring.classList.remove('is-pressed'));
-
-        function loop() {
-            rx += (tx - rx) * 0.16;
-            ry += (ty - ry) * 0.16;
-            ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
-            requestAnimationFrame(loop);
-        }
-        requestAnimationFrame(loop);
     }
 
     /* =====================================================================
@@ -592,7 +528,6 @@
     function bootPage() {
         initNeuralCanvas();
         initMatrixRain();
-        initCursor();
         initScrollReveal();
         bindScramble();
         bindTiltCards();

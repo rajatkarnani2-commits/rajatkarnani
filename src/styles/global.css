@@ -81,15 +81,6 @@
     filter: invert(1);
 }
 
-:root[data-theme="paper"] .rk-cursor-ring {
-    border-color: rgba(20, 20, 20, 0.78);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
-}
-
-:root[data-theme="paper"] .rk-cursor-dot {
-    background-color: #141414;
-}
-
 :root[data-theme="paper"] [data-tilt]::after {
     background: radial-gradient(
         260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
@@ -194,44 +185,6 @@ body {
     animation-play-state: paused;
 }
 
-/* Custom Precision Reticle Cursor */
-.rk-cursor {
-    opacity: 0.9;
-    transition: width 0.2s ease, height 0.2s ease, opacity 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
-    will-change: transform;
-}
-
-.rk-cursor-ring {
-    width: 30px;
-    height: 30px;
-    border-radius: 9999px;
-    border: 1.5px solid rgba(250, 250, 249, 0.75);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
-}
-
-.rk-cursor-ring.is-active {
-    width: 48px;
-    height: 48px;
-    border-color: rgba(255, 255, 255, 0.95);
-    background-color: rgba(255, 255, 255, 0.06);
-}
-
-.rk-cursor-ring.is-pressed {
-    width: 24px;
-    height: 24px;
-}
-
-.rk-cursor-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 9999px;
-    background-color: #fafaf9;
-}
-
-.rk-cursor.is-hidden {
-    opacity: 0;
-}
-
 /* Terminal blinking cursor */
 @keyframes cli-blink {
     0%, 49% { opacity: 1; }
@@ -275,7 +228,6 @@ body {
         transform: none !important;
         transition: none !important;
     }
-    .rk-cursor,
     .tw-typing::after {
         display: none !important;
     }
