@@ -186,14 +186,12 @@
 
             if (win.__rkSfxEnabled) {
                 ensureAudioCtx();
-                showToast('[ TYPEWRITER SFX: ON ]');
             } else {
                 try {
                     if (win.__rkAudioCtx && win.__rkAudioCtx.state === 'running') {
                         win.__rkAudioCtx.suspend();
                     }
                 } catch {}
-                showToast('[ TYPEWRITER SFX: OFF ]');
             }
         });
 
