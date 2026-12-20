@@ -7,20 +7,119 @@ const demos = [
     {
         id: "actuarena",
         name: "ActuArena",
-        meta: "IAI & IFoA Mock Test Arena · Dec 2026",
+        meta: "Web App · Dec 2026",
         url: "https://actuarena.pages.dev/",
         idea: "Actuarial candidates struggled with generic AI tools hallucinating retired 1992 tables and Orange Book notation — with zero real exam clock pacing (~2.25 mins/mark).",
-        prompt: "Architect a zero-upload mock exam engine with strict board isolation (IAI IALM 2012-14 vs IFoA TMNL16/TFNL16 2025 Red Edition). Mix 2–3 mark MCQs with 8–10 mark multi-part questions calibrated to timer. Enforce 00:00 auto-submit, draft persistence, sign-strict (+ vs -) deterministic grading, and post-submit KaTeX step-by-step derivations.",
+        prompt: "Architect a zero-upload mock exam engine with strict board isolation (IAI IALM 2012-14 vs IFoA TMNL16/TFNL16 2025 Red Edition). Mix 2–3 mark MCQs with 8–10 mark multi-part questions calibrated to timer. Enforce 00:00 auto-submit, draft persistence, sign-strict (+ vs -) deterministic grading, and post-submit KaTeX derivations.",
         result: "Shipped live on Cloudflare Pages — serving IAI & IFoA students across CM1, CM2, CS1, CS2, CB1, and CB2 with zero PDF uploads, strict board separation, and instant Red Book grading feedback."
     },
     {
         id: "splitsnap",
         name: "SplitSnap",
-        meta: "Expense & Route Splitter · Nov 2026",
+        meta: "Web PWA / APK · Nov 2026",
         url: "https://splitsnapp.pages.dev/",
         idea: "Splitting multi-stop cab rides and long group bills broke on floating-point rounding drift (missing ₹0.01) and asymmetric rider stops.",
-        prompt: "Convert every rupee amount to integer paise with Largest Remainder rounding so shares always sum exactly to the total. Build a leg-by-leg route splitter (active riders per stop), integrate receipt OCR + mixed English/Hinglish voice split commands, proportional tax/discount distribution, trip debt simplification, and dynamic multi-UPI QR settlement stubs.",
+        prompt: "Convert every rupee amount to integer paise with Largest Remainder rounding so shares always sum exactly to the total. Build a leg-by-leg route splitter, integrate receipt OCR + mixed English/Hinglish voice split commands, proportional tax/discount allocation, trip debt simplification, and dynamic multi-UPI QR stubs.",
         result: "Shipped cross-platform (Web PWA, Android APK & Windows) — tested on real Kolkata multi-stop cab routes with ₹0.00 rounding drift, capped gift pools, and instant UPI settlement."
+    },
+    {
+        id: "varsha-impex-ecommerce",
+        name: "Varsha Impex Web",
+        meta: "Web App · Jun 2026",
+        url: "https://varsha-impex.pages.dev/",
+        idea: "A Kolkata wholesale family business dealing in umbrellas, raincoats, and hosiery relied on slow manual phone-and-ledger ordering.",
+        prompt: "Build a full-stack wholesale e-commerce platform backed by Firebase: fast searchable catalog, persistent wholesale cart, one-click PDF order sheet generation, direct WhatsApp order dispatch, and a role-based admin portal for inventory and order tracking.",
+        result: "Deployed live for retail partners — replacing manual order chasing with self-serve browsing, instant PDF invoices, and real-time admin order management."
+    },
+    {
+        id: "reflex-rgb",
+        name: "Reflex RGB",
+        meta: "PWA / Game · Jun 2026",
+        url: "https://j1rw64wh0s60-d.space-z.ai/",
+        idea: "Wanted a snappy, zero-install 15-second Stroop-effect reaction challenge where friends could compete globally in real time.",
+        prompt: "Design a 15-second color-word mismatch game with rapid streak multipliers, countdown urgency, Firebase authentication, real-time Cloud Firestore global leaderboard sync, and full Progressive Web App installability.",
+        result: "Live installable PWA — instant updates across mobile and desktop with real-time leaderboard rankings and streak tracking."
+    },
+    {
+        id: "mentor-2-0",
+        name: "Mentor 2.0",
+        meta: "Android App · 2026",
+        url: "https://drive.google.com/file/d/1sVr0JIpSrYKmAysh_C5tdL0kmJD__k_N/view?usp=drivesdk",
+        idea: "Standard AI chat apps reply at one fixed reading level — forcing learners to keep repeating 'explain this like I'm 5' on every prompt.",
+        prompt: "Build an adaptive AI tutor where users pick their learning level once (Age 1–20) and domain (Actuarial Science, MBBS, Law, Physics, Programming, etc.), dynamically rewriting prompt instructions so every response matches the chosen depth and analogy style.",
+        result: "Shipped as a live Android APK — turning one-size-fits-all LLM answers into personalized learning explanations across disciplines."
+    },
+    {
+        id: "ai-accountability-coach",
+        name: "Sincerity Coach",
+        meta: "Android App · 2026",
+        url: "https://github.com/rajatkarnani2-commits/Sincerity/releases/tag/v1.0.0",
+        idea: "Ordinary to-do apps make it way too easy to silently swipe away missed deadlines with zero reflection or accountability.",
+        prompt: "Build a behavioral accountability coach that intercepts missed tasks, requires a written excuse, intelligently reschedules via AI, computes daily & all-time Sincerity Scores, compares months in AI Discipline Battles, and supports custom cartoon avatars.",
+        result: "Published openly via GitHub Releases as an Android APK — transforming passive task checklists into an active habit coach."
+    },
+    {
+        id: "mathdash",
+        name: "MathDash",
+        meta: "Android App · 2026",
+        url: "https://median.co/share/pwebqky#apk",
+        idea: "Actuarial exam prep demands rapid mental arithmetic, but basic drill apps lack custom operation mixes and speed analytics.",
+        prompt: "Create a focused mental-math trainer with selectable operations (+, −, ×, ÷), tiered difficulty presets, streak counters, per-question timing, and visual speed-improvement progress charts.",
+        result: "Live Android APK — helping sharpen calculation speed and accuracy through short repeatable sprint sessions."
+    },
+    {
+        id: "strike-it",
+        name: "Strike It",
+        meta: "Online Game · Nov 2026",
+        url: "https://drive.google.com/file/d/1cPfTcd0WixnVQAf7MDL5XMfuowgUvlrB/view",
+        idea: "Offline pass-and-play Tic-Tac-Toe stops being fun once friends are on separate phones or in different locations.",
+        prompt: "Upgrade local Tic-Tac-Toe into a real-time cross-device multiplayer game with instant 4-character room codes, live turn synchronization, selectable series targets (3, 5, 10, 15), persistent match history, and a crisp dark-mode UI.",
+        result: "Shipped Android APK — enabling instant room-code multiplayer matches across devices alongside local play."
+    },
+    {
+        id: "typing-traffic-race",
+        name: "Typing Traffic Race",
+        meta: "Game / APK · May 2026",
+        url: "https://median.co/share/pwppwrr#apk",
+        idea: "Classic typing tests feel dry and repetitive; wanted a fast arcade hook that rewards both speed and accuracy under pressure.",
+        prompt: "Fuse an endless highway lane-dodger with a live WPM drill: label every oncoming obstacle car with a target word, clear collisions as words are typed accurately, ramp speed dynamically, and track live speed + WPM HUD metrics.",
+        result: "Playable browser & Android APK game — turning dry typing practice into a reflex-driven arcade race."
+    },
+    {
+        id: "neon-nexus",
+        name: "Neon Nexus",
+        meta: "Android Game · 2026",
+        url: "https://median.co/share/wepbmwx#apk",
+        idea: "Wanted to reinvent classic Tic-Tac-Toe with sharp visual polish and crisp dark-mode contrast as part of a mobile game sprint.",
+        prompt: "Craft a glowing vector Tic-Tac-Toe game with high-contrast X/O glow geometry, diagonal win highlights, responsive touch hit-boxes, and clean session win/draw/loss scoreboards.",
+        result: "Shipped as an Android APK — minimal, fast-loading, and styled cleanly for OLED dark screens."
+    },
+    {
+        id: "z-grid",
+        name: "Z-Grid",
+        meta: "Android Game · 2026",
+        url: "https://median.co/share/wepbbmp#apk",
+        idea: "Wanted a sleek, distraction-free dark-theme 2048 puzzle companion built alongside Neon Nexus in a focused sprint.",
+        prompt: "Implement smooth 4×4 sliding merge logic, tactile swipe gesture controls, distinct progressive tile hierarchy up to 2048+, persistent best-score tracking, and instant zero-lag restarts.",
+        result: "Live Android APK — crisp dark-violet puzzle experience with persistent high scores."
+    },
+    {
+        id: "varsha-impex-b2b-app",
+        name: "Varsha B2B App",
+        meta: "Android App · 2026",
+        url: "https://median.co/share/yezxbed#apk",
+        idea: "Retail partners visiting markets needed a dedicated pocket catalog for seasonal monsoon & winter hosiery SKUs.",
+        prompt: "Design a streamlined B2B Android catalog companion organized across Umbrellas, Raincoats, and Hosiery with quick SKU browsing, wholesale pricing clarity, and simple mobile navigation.",
+        result: "Shipped as part of the Varsha Impex digital suite — giving 80+ retail partners fast mobile catalog access."
+    },
+    {
+        id: "track-it",
+        name: "Track-It Nutrition",
+        meta: "Android App · 2026",
+        url: "https://median.co/share/wepxaxe#apk",
+        idea: "Popular calorie trackers overlook everyday Indian staples, making daily macro logging frustrating and inaccurate.",
+        prompt: "Build a precision nutrition & calorie tracker preloaded with 150+ items including Indian favorites (Paneer Butter Masala, Dal Tadka, Rice), visual calorie goal rings, protein/carb/fat macro bars, and daily/monthly summaries.",
+        result: "Live Android APK — practical everyday health tracking tailored around real Indian meals."
     }
 ];
 ---
@@ -28,36 +127,41 @@ const demos = [
 <Container variant={'xl'} class="gap-12">
     <div class="text-center flex flex-col gap-3">
         <Text variant={'xsm'} class="text-base-700 uppercase tracking-[0.25em]">
-            [ INSIDE THE WORKFLOW // PROMPT → PRODUCTION ]
+            [ INSIDE THE WORKFLOW // ALL {demos.length} APPS &amp; WEBSITES ]
         </Text>
         <Heading tagName="h2" tagSize="h2">How I Prompt &amp; Ship</Heading>
     </div>
 
-    <div class="max-w-4xl mx-auto w-full border-2 border-base-900 bg-base-100/60 backdrop-blur-sm p-5 sm:p-8 flex flex-col gap-6" data-no-type>
-        <!-- Project switcher -->
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-base-900/25 pb-4">
-            <div class="flex flex-wrap gap-2" id="rk-demo-projects">
-                {demos.map((d, i) => (
-                    <button
-                        type="button"
-                        data-demo-project={d.id}
-                        class:list={[
-                            "font-grunge text-24 uppercase tracking-wider px-4 py-1.5 border-2 border-base-900 leading-none cursor-pointer transition-colors",
-                            i === 0 ? "bg-base-900 text-base-100" : "bg-transparent text-base-900 hover:bg-base-900 hover:text-base-100"
-                        ]}
-                    >
-                        {d.name}
-                    </button>
-                ))}
-            </div>
+    <div class="max-w-5xl mx-auto w-full border-2 border-base-900 bg-base-100/60 backdrop-blur-sm p-5 sm:p-8 flex flex-col gap-6" data-no-type>
+        <!-- All 13 apps, websites & games switcher -->
+        <div class="flex flex-wrap gap-2 border-b border-base-900/25 pb-5" id="rk-demo-projects">
+            {demos.map((d, i) => (
+                <button
+                    type="button"
+                    data-demo-project={d.id}
+                    class:list={[
+                        "font-mono text-12 uppercase tracking-wider px-3 py-1.5 border border-base-900 leading-none cursor-pointer transition-colors whitespace-nowrap",
+                        i === 0 ? "bg-base-900 text-base-100 font-bold" : "bg-transparent text-base-900 hover:bg-base-900 hover:text-base-100"
+                    ]}
+                >
+                    {String(i + 1).padStart(2, '0')} · {d.name}
+                </button>
+            ))}
+        </div>
+
+        <!-- Active project header + live link -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 id="rk-demo-title" class="font-grunge uppercase text-40 sm:text-48 text-base-900 leading-none tracking-wider">
+                {demos[0].name}
+            </h3>
             <a
                 id="rk-demo-link"
                 href={demos[0].url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-mono text-12 uppercase tracking-widest underline text-base-900 hover:text-base-700"
+                class="font-grunge text-20 sm:text-24 uppercase tracking-wider px-4 py-1.5 border-2 border-base-900 text-base-900 hover:bg-base-900 hover:text-base-100 leading-none transition-colors"
             >
-                Launch Live ↗
+                Launch / APK ↗
             </a>
         </div>
 
@@ -75,7 +179,7 @@ const demos = [
         </div>
 
         <!-- Dynamic panel -->
-        <div class="border border-base-900/35 bg-base-200/40 p-5 sm:p-6 min-h-[140px] flex flex-col justify-between gap-4">
+        <div class="border border-base-900/35 bg-base-200/40 p-5 sm:p-6 min-h-[145px] flex flex-col justify-between gap-4">
             <span id="rk-demo-meta" class="font-mono text-12 uppercase tracking-widest text-base-700">
                 {demos[0].meta} · STAGE: PROBLEM
             </span>
@@ -90,6 +194,7 @@ const demos = [
     document.addEventListener('astro:page-load', () => {
         const projWrap = document.getElementById('rk-demo-projects');
         const stageWrap = document.getElementById('rk-demo-stages');
+        const titleEl = document.getElementById('rk-demo-title');
         const metaEl = document.getElementById('rk-demo-meta');
         const bodyEl = document.getElementById('rk-demo-body');
         const linkEl = document.getElementById('rk-demo-link');
@@ -103,6 +208,7 @@ const demos = [
 
         function render() {
             const d = demos.find((x) => x.id === activeProj) || demos[0];
+            if (titleEl) titleEl.textContent = d.name;
             if (metaEl) metaEl.textContent = `${d.meta} · STAGE: ${stageLabels[activeStage]}`;
             if (bodyEl) bodyEl.textContent = d[activeStage];
             if (linkEl) linkEl.setAttribute('href', d.url);
@@ -111,6 +217,7 @@ const demos = [
                 const on = b.getAttribute('data-demo-project') === activeProj;
                 b.classList.toggle('bg-base-900', on);
                 b.classList.toggle('text-base-100', on);
+                b.classList.toggle('font-bold', on);
                 b.classList.toggle('bg-transparent', !on);
                 b.classList.toggle('text-base-900', !on);
             });
