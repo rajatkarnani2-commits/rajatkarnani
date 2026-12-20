@@ -32,12 +32,6 @@ const {
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<link rel="sitemap" href="/sitemap-index.xml" />
-	<Font cssVariable="--font-grunge" preload />
-	<Font cssVariable="--font-mono" preload={[{ weight: 400, style: "normal" }, { weight: 700, style: "normal" }]} />
-	<ClientRouter />
-	<meta name="generator" content={Astro.generator} />
 	<Seo
       title={title}
       description={description}
@@ -49,4 +43,10 @@ const {
       locale={locale}
       {...seoProps}
     />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<link rel="sitemap" href="/sitemap-index.xml" />
+	<Font cssVariable="--font-grunge" preload />
+	<Font cssVariable="--font-mono" preload={[{ weight: 400, style: "normal" }, { weight: 700, style: "normal" }]} />
+	<ClientRouter />
+	<meta name="generator" content={Astro.generator} />
 </head>
