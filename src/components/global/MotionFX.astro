@@ -516,19 +516,45 @@
                 started = true;
                 startTyping();
             };
-            // If the visitor hasn't unlocked audio in 3.2s, start anyway so the
-            // text always appears (silent). The unlock handler below then
-            // re-types it audibly the moment sound becomes possible.
-            const cap = window.setTimeout(doStart, 3200);
-            document.addEventListener(
-                'rk-audio-unlocked',
-                () => {
-                    window.clearTimeout(cap);
-                    if (started) replayInViewTyping();
-                    else doStart();
-                },
-                { once: true }
-            );
+            // The moment audio becomes possible: if typing already started
+            // (silently), replay the in-view text audibly; if it hasn't
+            // started yet, start it now so it types from character one.
+            const onUnlock = () => {
+                document.removeEventListener('rk-audio-unlocked', onUnlock);
+                if (started) replayInViewTyping();
+                else doStart();
+            };
+            document.addEventListener('rk-audio-unlocked', onUnlock);
+
+            // The RK.OS "CLICK TO ENTER" boot screen is the audio-unlock
+            // point: whatever gesture the visitor uses to enter — click, tap,
+            // or ANY key — is a browser user-activation gesture, so the
+            // typewriter is audible from the first character. Hold typing
+            // until entry. Browsers that unlock audio with NO interaction at
+            // all (autoplay allowed / site permission) fire
+            // rk-audio-unlocked immediately and start typing right away.
+            const boot = document.getElementById('rk-boot');
+            if (boot && boot.style.display !== 'none') {
+                document.addEventListener('rk-boot-dismissed', () => {
+                    if (started) return;
+                    if (win.__rkAudioUnlocked) {
+                        doStart();
+                    } else if (document.getElementById('rk-boot')) {
+                        // Entered via click/keypress but resume() is async:
+                        // the unlock event confirms in ~50ms and starts the
+                        // typing audibly. Dismissed by the 8s no-interaction
+                        // timeout instead: start silently; a later unlock
+                        // replays it audibly.
+                        window.setTimeout(doStart, 900);
+                    }
+                }, { once: true });
+                // Safety cap: the text must appear even if the events are
+                // lost (the boot screen itself dismisses at 8s).
+                window.setTimeout(doStart, 10000);
+            } else {
+                // No overlay (reduced motion, etc.): start shortly after load.
+                window.setTimeout(doStart, 1200);
+            }
         } else {
             startTyping();
         }

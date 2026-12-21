@@ -78,19 +78,33 @@
         const dismiss = () => {
             if (dismissed) return;
             dismissed = true;
+            document.removeEventListener('keydown', onEnterKey, true);
             el.style.opacity = '0';
             window.setTimeout(() => {
                 el.style.display = 'none';
                 el.remove();
             }, 520);
+            // Tell the page the visitor is IN: MotionFX's first-load gate
+            // starts (or finalizes) the typewriter from this event.
+            document.dispatchEvent(new Event('rk-boot-dismissed'));
         };
 
-        el.addEventListener('click', () => {
-            // A genuine user gesture — prime the audio context so the typewriter
-            // SFX unlocks reliably on this launch, then dismiss the boot screen.
+        // ENTERING THE SITE IS THE AUDIO-UNLOCK MOMENT. Both a click/tap on
+        // the screen and ANY keypress are browser user-activation gestures,
+        // so whichever one the visitor uses to enter is the exact instant
+        // the typewriter becomes audible from the first character — no
+        // settings, no scrolling, no toggles. The screen holds for 8s as a
+        // safety net: a visitor who never interacts still gets the text
+        // (typed silently; a later interaction replays it audibly).
+        const enter = () => {
+            // A genuine user gesture — prime the audio context so the
+            // typewriter SFX unlocks reliably on this launch.
             primeAudio();
             dismiss();
-        }, { once: true });
+        };
+        el.addEventListener('click', enter, { once: true });
+        const onEnterKey = () => enter();
+        document.addEventListener('keydown', onEnterKey, { capture: true });
 
         const l1 = document.getElementById('rk-boot-l1');
         const l2 = document.getElementById('rk-boot-l2');
@@ -99,7 +113,7 @@
         window.setTimeout(() => l1?.classList.remove('opacity-0'), 180);
         window.setTimeout(() => l2?.classList.remove('opacity-0'), 800);
         window.setTimeout(() => l3?.classList.remove('opacity-0'), 1500);
-        window.setTimeout(dismiss, 2450);
+        window.setTimeout(dismiss, 8000);
     }
 
     function showToast(msg: string) {
