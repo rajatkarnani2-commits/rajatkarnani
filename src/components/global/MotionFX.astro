@@ -479,14 +479,45 @@
         // swaps (audio already unlocked) skip the wait. SFX is always ON at
         // first load (in-memory default, never persisted), so the only
         // question is whether audio has unlocked yet.
+        // Re-run the in-view elements that already finished (silently) so the
+        // visitor's FIRST interaction on a fresh load — the moment audio
+        // unlocks — produces a clearly audible typewriter sound. Without this,
+        // if typing started before audio was unlocked, the home page stays
+        // silent until a page round-trip re-types it.
+        const replayInViewTyping = () => {
+            candidates.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                const inView = rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
+                // Re-run any in-view element that is NOT currently mid-typing
+                // (i.e. finished, or stuck/blank). Elements still typing keep
+                // going — their remaining ticks are now audible too. This
+                // guarantees the hero name is never left blank on first load.
+                if (inView && el.dataset.twRunning !== 'true') {
+                    el.dataset.twDone = '';
+                    el.dataset.twRunning = '';
+                    el.style.minHeight = `${Math.ceil(rect.height)}px`;
+                    runTypewriter(el);
+                }
+            });
+        };
+
         if (firstLoad && !win.__rkAudioUnlocked) {
-            const release = () => startTyping();
-            const cap = window.setTimeout(release, 3200);
+            let started = false;
+            const doStart = () => {
+                if (started) return;
+                started = true;
+                startTyping();
+            };
+            // If the visitor hasn't unlocked audio in 3.2s, start anyway so the
+            // text always appears (silent). The unlock handler below then
+            // re-types it audibly the moment sound becomes possible.
+            const cap = window.setTimeout(doStart, 3200);
             document.addEventListener(
                 'rk-audio-unlocked',
                 () => {
                     window.clearTimeout(cap);
-                    release();
+                    if (started) replayInViewTyping();
+                    else doStart();
                 },
                 { once: true }
             );
