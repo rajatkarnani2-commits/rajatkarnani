@@ -403,6 +403,9 @@
 
         const win = window as any;
         if (win.__rkTypeObs) win.__rkTypeObs.disconnect();
+        // True only on the very first document load. On ClientRouter route
+        // swaps the previous observer is still on window, so the flag is set.
+        const firstLoad = !win.__rkTypeObs;
 
         const selector = 'main h1, main h2, main h3, main h4, main h5, main p, main li';
         const candidates = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((el) => {
@@ -451,20 +454,45 @@
         );
         win.__rkTypeObs = obs;
 
-        let visibleIdx = 0;
-        candidates.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            const inView = rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
-            // Clear text immediately so it types live instead of showing preloaded
-            el.textContent = '';
-            if (inView) {
-                el.dataset.twDelay = String(Math.min(180, visibleIdx * 55));
-                visibleIdx++;
-                runTypewriter(el);
-            } else {
-                obs.observe(el);
-            }
-        });
+        const startTyping = () => {
+            let visibleIdx = 0;
+            candidates.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                const inView = rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
+                // Clear text immediately so it types live instead of showing preloaded
+                el.textContent = '';
+                if (inView) {
+                    el.dataset.twDelay = String(Math.min(180, visibleIdx * 55));
+                    visibleIdx++;
+                    runTypewriter(el);
+                } else {
+                    obs.observe(el);
+                }
+            });
+        };
+
+        // Browsers NEVER play sound before the visitor's first tap. So on a
+        // fresh load, hold the on-screen typing until the first audio unlock
+        // (the boot screen's "CLICK TO ENTER · SOUND ON") so the typewriter
+        // ticks start AUDIBLE the moment the site is opened. Hard cap of
+        // 3.2s so a visitor who never interacts still sees the text. Route
+        // swaps (audio already unlocked) skip the wait. SFX is always ON at
+        // first load (in-memory default, never persisted), so the only
+        // question is whether audio has unlocked yet.
+        if (firstLoad && !win.__rkAudioUnlocked) {
+            const release = () => startTyping();
+            const cap = window.setTimeout(release, 3200);
+            document.addEventListener(
+                'rk-audio-unlocked',
+                () => {
+                    window.clearTimeout(cap);
+                    release();
+                },
+                { once: true }
+            );
+        } else {
+            startTyping();
+        }
     }
 
     /* =====================================================================

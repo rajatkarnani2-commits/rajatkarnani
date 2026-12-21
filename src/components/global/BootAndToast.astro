@@ -145,33 +145,55 @@
         }
     }
 
+    // Confirm the context is actually running. Sets the site-wide unlock flag
+    // (MotionFX waits for this so the first typing ticks are AUDIBLE) and
+    // fires `rk-audio-unlocked` exactly once, per document load.
+    function confirmAudioUnlocked(ctx: any, cb?: () => void) {
+        const win = window as any;
+        if (!ctx || ctx.state !== 'running') return;
+        if (!win.__rkAudioUnlocked) {
+            win.__rkAudioUnlocked = true;
+            document.dispatchEvent(new Event('rk-audio-unlocked'));
+        }
+        if (cb) cb();
+    }
+
     // Prime/unlock the AudioContext INSIDE a real user gesture.
-    // - resume() the context.
-    // - Start a SHORT, GENUINELY AUDIBLE "clack" (not a silent node). iOS
-    //   Safari and many phones ignore a fully-silent start, leaving the context
-    //   suspended — which is why SFX had to be toggled off/on many times. A real
-    //   audible node-start reliably wakes the hardware on every device.
-    function primeAudio() {
+    // - resume() the context and confirm unlock ASYNC (after the resume
+    //   promise resolves — the old synchronous state check was racy).
+    // - Start ONE short, genuinely audible "clack". iOS Safari and many
+    //   phones ignore fully-silent starts, so a real sound is what reliably
+    //   wakes the hardware. The clack is THROTTLED: one tap fires 3–5
+    //   gesture events (pointerdown, pointerup, click, touchstart, touchend),
+    //   so without this throttle they stack into a glitchy burst of clicks.
+    function primeAudio(onUnlocked?: () => void) {
         const win = window as any;
         const ctx = ensureAudioCtx();
         if (!ctx) return;
         try {
             if (ctx.state !== 'running') {
                 const p = ctx.resume();
-                if (p && p.then) p.catch(() => {});
+                if (p && p.then) p.then(() => confirmAudioUnlocked(ctx, onUnlocked)).catch(() => {});
+            } else {
+                confirmAudioUnlocked(ctx, onUnlocked);
             }
+
+            const nowMs = performance.now();
+            if (win.__rkLastClackMs && nowMs - win.__rkLastClackMs < 180) return;
+            win.__rkLastClackMs = nowMs;
+
             const now = ctx.currentTime;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(440, now);
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.12, now + 0.004);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+            gain.gain.linearRampToValueAtTime(0.1, now + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.06);
+            osc.stop(now + 0.05);
             osc.onended = () => {
                 try {
                     osc.disconnect();
@@ -210,11 +232,11 @@
         if (btn.getAttribute('data-bound') === 'true') return;
         btn.setAttribute('data-bound', 'true');
 
-        // Create the context up front; it unlocks (resume + silent start) on
-        // the first real user gesture via primeAudio() below.
-        if (win.__rkSfxEnabled) {
-            ensureAudioCtx();
-        }
+        // Deliberately do NOT create the AudioContext here — there is still
+        // no user gesture, and iOS WebKit can leave a context created outside
+        // a gesture stuck in "suspended" forever (the "sound never starts on
+        // load" bug). The context is created lazily inside primeAudio(), which
+        // only ever runs within a real gesture.
 
         btn.addEventListener('click', () => {
             win.__rkSfxEnabled = !win.__rkSfxEnabled;
@@ -222,9 +244,12 @@
 
             if (win.__rkSfxEnabled) {
                 // Toggling ON is itself a user gesture — prime so it unlocks now,
-                // then play one audible confirmation tick so the user *hears* it.
-                primeAudio();
-                window.setTimeout(() => win.__rkPlayTick?.(0.15), 80);
+                // then play one audible confirmation tick ONLY after the context
+                // is confirmed running (the old fixed 80ms timer raced the async
+                // resume and got silently dropped, forcing repeated toggling).
+                primeAudio(() => {
+                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.15);
+                });
             } else {
                 try {
                     const ctx = ensureAudioCtx();
@@ -260,7 +285,7 @@
                 if (document.hidden && ctx.state === 'running') {
                     ctx.suspend().catch(() => {});
                 } else if (!document.hidden && win.__rkSfxEnabled && ctx.state === 'suspended') {
-                    ctx.resume().catch(() => {});
+                    ctx.resume().then(() => confirmAudioUnlocked(ctx)).catch(() => {});
                 }
             });
         }
