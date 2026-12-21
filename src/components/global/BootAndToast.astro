@@ -60,20 +60,14 @@
         const el = document.getElementById('rk-boot');
         if (!el) return;
 
+        // Play the boot on EVERY fresh document load (opening the site / hard
+        // refresh). The in-memory `__rkBootPlayed` guard above stops it replaying
+        // on in-app ClientRouter route swaps within the same page.
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let alreadyBooted = false;
-        try {
-            alreadyBooted = sessionStorage.getItem('rk_booted_v3') === '1';
-        } catch {}
-
-        if (reduce || alreadyBooted) {
+        if (reduce) {
             el.style.display = 'none';
             return;
         }
-
-        try {
-            sessionStorage.setItem('rk_booted_v3', '1');
-        } catch {}
 
         el.style.display = 'flex';
         requestAnimationFrame(() => {
@@ -91,7 +85,12 @@
             }, 520);
         };
 
-        el.addEventListener('click', dismiss, { once: true });
+        el.addEventListener('click', () => {
+            // A genuine user gesture — prime the audio context so the typewriter
+            // SFX unlocks reliably on this launch, then dismiss the boot screen.
+            primeAudio();
+            dismiss();
+        }, { once: true });
 
         const l1 = document.getElementById('rk-boot-l1');
         const l2 = document.getElementById('rk-boot-l2');
@@ -138,11 +137,48 @@
         const win = window as any;
         try {
             const AudioCtor = window.AudioContext || (window as any).webkitAudioContext;
-            if (!AudioCtor) return;
+            if (!AudioCtor) return null;
             win.__rkAudioCtx = win.__rkAudioCtx || new AudioCtor();
-            if (win.__rkAudioCtx.state === 'suspended') {
-                win.__rkAudioCtx.resume().catch(() => {});
+            return win.__rkAudioCtx;
+        } catch {
+            return null;
+        }
+    }
+
+    // Prime the AudioContext INSIDE a real user gesture. Desktop only needs
+    // resume(); iOS Safari additionally requires an audio node to actually be
+    // started within the gesture — otherwise the context stays "suspended" and
+    // SFX is silent until the user fiddles with the toggle. Starting a
+    // near-silent source guarantees a reliable, cross-device unlock.
+    function primeAudio() {
+        const win = window as any;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+            const confirmUnlocked = () => {
+                if (ctx.state === 'running') win.__rkAudioUnlocked = true;
+            };
+            if (ctx.state !== 'running') {
+                const p = ctx.resume();
+                if (p && p.then) p.then(confirmUnlocked).catch(() => {});
+            } else {
+                confirmUnlocked();
             }
+            // Near-silent source started inside the gesture — the iOS unlock trick
+            const gain = ctx.createGain();
+            gain.gain.value = 0.0001;
+            gain.connect(ctx.destination);
+            const osc = ctx.createOscillator();
+            osc.frequency.value = 440;
+            osc.connect(gain);
+            osc.start(0);
+            osc.stop(ctx.currentTime + 0.02);
+            osc.onended = () => {
+                try {
+                    osc.disconnect();
+                    gain.disconnect();
+                } catch {}
+            };
         } catch {}
     }
 
@@ -175,7 +211,8 @@
         if (btn.getAttribute('data-bound') === 'true') return;
         btn.setAttribute('data-bound', 'true');
 
-        // Attempt immediate start; browsers that block autoplay unlock seamlessly on first gesture
+        // Create the context up front; it unlocks (resume + silent start) on
+        // the first real user gesture via primeAudio() below.
         if (win.__rkSfxEnabled) {
             ensureAudioCtx();
         }
@@ -185,23 +222,28 @@
             syncUi();
 
             if (win.__rkSfxEnabled) {
-                ensureAudioCtx();
+                // Toggling ON is itself a user gesture — prime so it unlocks now
+                primeAudio();
             } else {
                 try {
-                    if (win.__rkAudioCtx && win.__rkAudioCtx.state === 'running') {
-                        win.__rkAudioCtx.suspend();
-                    }
+                    const ctx = ensureAudioCtx();
+                    if (ctx && ctx.state === 'running') ctx.suspend();
                 } catch {}
             }
         });
 
-        // Auto-unlock AudioContext on first user interaction & manage tab visibility cleanly
+        // Auto-unlock AudioContext on first user interaction & manage tab visibility
         if (!win.__rkSfxLifecycleBound) {
             win.__rkSfxLifecycleBound = true;
             const unlock = (e: Event) => {
+                // The toggle button's own gesture primes inside its click handler
                 if ((e.target as Element | null)?.closest?.('#rk-sfx-toggle')) return;
-                if (win.__rkSfxEnabled) ensureAudioCtx();
-                if (win.__rkAudioCtx?.state === 'running') {
+                if (win.__rkSfxEnabled) primeAudio();
+                // resume() resolves async, so only detach after state is confirmed
+                // running — otherwise the listeners linger harmlessly and the next
+                // gesture finalizes the unlock.
+                const ctx = win.__rkAudioCtx;
+                if (ctx && ctx.state === 'running') {
                     document.removeEventListener('pointerdown', unlock, true);
                     document.removeEventListener('keydown', unlock, true);
                     document.removeEventListener('touchstart', unlock, true);
@@ -212,10 +254,12 @@
             document.addEventListener('touchstart', unlock, { passive: true, capture: true });
 
             document.addEventListener('visibilitychange', () => {
-                if (document.hidden && win.__rkAudioCtx?.state === 'running') {
-                    win.__rkAudioCtx.suspend().catch(() => {});
-                } else if (!document.hidden && win.__rkSfxEnabled && win.__rkAudioCtx?.state === 'suspended') {
-                    win.__rkAudioCtx.resume().catch(() => {});
+                const ctx = win.__rkAudioCtx;
+                if (!ctx) return;
+                if (document.hidden && ctx.state === 'running') {
+                    ctx.suspend().catch(() => {});
+                } else if (!document.hidden && win.__rkSfxEnabled && ctx.state === 'suspended') {
+                    ctx.resume().catch(() => {});
                 }
             });
         }
