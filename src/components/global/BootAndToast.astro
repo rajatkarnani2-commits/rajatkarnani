@@ -188,7 +188,7 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(440, now);
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.2, now + 0.004);
+            gain.gain.linearRampToValueAtTime(0.35, now + 0.004);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -248,7 +248,7 @@
                 // is confirmed running (the old fixed 80ms timer raced the async
                 // resume and got silently dropped, forcing repeated toggling).
                 primeAudio(() => {
-                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.25);
+                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.35);
                 });
             } else {
                 try {
@@ -264,7 +264,7 @@
         // what fixes "I have to toggle SFX off/on many times".
         if (!win.__rkSfxLifecycleBound) {
             win.__rkSfxLifecycleBound = true;
-            const gestures = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'keydown', 'click'];
+            const gestures = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'keydown', 'click', 'wheel'];
             const unlock = (e: Event) => {
                 // The toggle button's own gesture primes inside its click handler
                 if ((e.target as Element | null)?.closest?.('#rk-sfx-toggle')) return;
@@ -316,7 +316,7 @@
             filter.type = 'lowpass';
             filter.frequency.setValueAtTime(1400, now);
 
-            const peak = Math.max(0.004, Math.min(0.3, peakGain ?? 0.25));
+            const peak = Math.max(0.004, Math.min(0.5, peakGain ?? 0.35));
             gain.gain.setValueAtTime(0.0001, now);
             gain.gain.linearRampToValueAtTime(peak, now + 0.0025);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
@@ -352,7 +352,7 @@
                 if (nowMs - lastTickMs < 110) return;
                 lastTickMs = nowMs;
                 acc = 0;
-                (win as any).__rkPlayTick?.(0.12);
+                (win as any).__rkPlayTick?.(0.2);
             },
             { passive: true }
         );
