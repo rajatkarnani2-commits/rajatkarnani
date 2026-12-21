@@ -459,6 +459,14 @@
             candidates.forEach((el) => {
                 const rect = el.getBoundingClientRect();
                 const inView = rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
+                // If the page opened scrolled (e.g. browser scroll-restoration), some
+                // elements are already ABOVE the viewport. An IntersectionObserver never
+                // re-fires for those, so clearing them would leave them blank forever.
+                // Keep their original static text instead.
+                if (rect.bottom <= 0) {
+                    el.dataset.twDone = 'true';
+                    return;
+                }
                 // Clear text immediately so it types live instead of showing preloaded
                 el.textContent = '';
                 if (inView) {
