@@ -51,6 +51,23 @@
     <span id="rk-sfx-label">SFX: ON</span>
 </button>
 
+<!-- First-load sound hint: browsers block audio until a real click/keypress grants
+     activation — scrolling (wheel) NEVER does on desktop. So on a fresh load, if
+     audio is still locked after a moment, tell the user one click turns the
+     typewriter on. Clicking it (or anywhere) unlocks audio and the home-page
+     typing re-runs clearly audible. Hidden automatically once audio is running. -->
+<div
+    id="rk-sound-hint"
+    transition:persist
+    role="note"
+    class="fixed bottom-14 left-4 sm:bottom-16 sm:left-5 z-40 border-2 border-base-900 bg-base-900 text-base-100 backdrop-blur-md px-3 py-2 font-mono text-12 uppercase tracking-wider opacity-0 translate-y-2 pointer-events-none transition-all duration-250 shadow-[0_8px_28px_rgba(0,0,0,0.6)]"
+>
+    <span class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-base-100 animate-pulse"></span>
+        <span>♪ Click anywhere — typewriter sound on</span>
+    </span>
+</div>
+
 <script>
     function runBootOnce() {
         const win = window as any;
@@ -358,10 +375,56 @@
         );
     }
 
+    // First-load sound hint: browsers only unlock audio after a REAL user
+    // activation gesture — a click or keypress. Scrolling (wheel/scroll)
+    // NEVER grants activation on desktop, so a visitor who opens the home
+    // page and just scrolls stays completely silent no matter what the page
+    // does. After a fresh load, if audio is still locked, surface a small
+    // "click anywhere — sound on" hint so the visitor's NEXT click makes the
+    // typewriter clearly audible: that click unlocks the context AND the
+    // rk-audio-unlocked event re-runs the home-page typing in-view.
+    function initSoundHint() {
+        const win = window as any;
+        if (win.__rkSoundHintBound) return;
+        win.__rkSoundHintBound = true;
+
+        const hint = document.getElementById('rk-sound-hint');
+        if (!hint) return;
+
+        const isLocked = () => {
+            if (win.__rkAudioUnlocked) return false;
+            if (win.__rkSfxEnabled === false) return false;
+            const ctx = win.__rkAudioCtx;
+            return !ctx || ctx.state !== 'running';
+        };
+
+        const hide = () => {
+            hint.classList.remove('opacity-100', 'translate-y-0');
+            hint.classList.add('opacity-0', 'translate-y-2');
+        };
+
+        // Show only shortly after a fresh load, if audio is still locked.
+        // Route swaps reuse the running context, so the pill never appears
+        // there — it is strictly a first-launch affordance.
+        window.setTimeout(() => {
+            if (!isLocked()) return;
+            hint.classList.remove('opacity-0', 'translate-y-2');
+            hint.classList.add('opacity-100', 'translate-y-0');
+        }, 2200);
+
+        // The moment audio actually runs, the hint is obsolete.
+        document.addEventListener('rk-audio-unlocked', hide, { once: true });
+        // If the visitor explicitly mutes SFX, stop nudging them for sound.
+        document.getElementById('rk-sfx-toggle')?.addEventListener('click', () => {
+            if (win.__rkSfxEnabled === false) hide();
+        });
+    }
+
     document.addEventListener('astro:page-load', () => {
         runBootOnce();
         bindCopyButtons();
         initSfxToggle();
         initScrollSfx();
+        initSoundHint();
     });
 </script>
