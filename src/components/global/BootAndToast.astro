@@ -188,7 +188,7 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(440, now);
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.1, now + 0.004);
+            gain.gain.linearRampToValueAtTime(0.2, now + 0.004);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -248,7 +248,7 @@
                 // is confirmed running (the old fixed 80ms timer raced the async
                 // resume and got silently dropped, forcing repeated toggling).
                 primeAudio(() => {
-                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.15);
+                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.25);
                 });
             } else {
                 try {
@@ -316,16 +316,16 @@
             filter.type = 'lowpass';
             filter.frequency.setValueAtTime(1400, now);
 
-            const peak = Math.max(0.004, Math.min(0.2, peakGain ?? 0.15));
+            const peak = Math.max(0.004, Math.min(0.3, peakGain ?? 0.25));
             gain.gain.setValueAtTime(0.0001, now);
             gain.gain.linearRampToValueAtTime(peak, now + 0.0025);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
 
             osc.connect(filter);
             filter.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.032);
+            osc.stop(now + 0.048);
         } catch {}
     };
 
@@ -352,7 +352,7 @@
                 if (nowMs - lastTickMs < 110) return;
                 lastTickMs = nowMs;
                 acc = 0;
-                (win as any).__rkPlayTick?.(0.04);
+                (win as any).__rkPlayTick?.(0.12);
             },
             { passive: true }
         );
