@@ -22,7 +22,7 @@
         <p id="rk-boot-l3" class="text-base-900 font-bold opacity-0 transition-opacity duration-300">&gt; STATUS: READY <span class="cli-cursor">_</span></p>
         <div class="border-t border-base-900/20 pt-2 flex items-center justify-between text-12 text-base-600">
             <span class="uppercase tracking-widest">KOLKATA_IN // 2026</span>
-            <span id="rk-boot-skip" class="uppercase tracking-widest cursor-pointer hover:text-base-900">[ CLICK TO ENTER · SOUND ON ]</span>
+            <span id="rk-boot-skip" class="uppercase tracking-widest cursor-pointer hover:text-base-900">[ TAP / CLICK TO ENTER · SOUND ON ]</span>
         </div>
     </div>
 </div>
@@ -93,13 +93,15 @@
         // the screen and ANY keypress are browser user-activation gestures,
         // so whichever one the visitor uses to enter is the exact instant
         // the typewriter becomes audible from the first character — no
-        // settings, no scrolling, no toggles. The screen holds for 8s as a
-        // safety net: a visitor who never interacts still gets the text
-        // (typed silently; a later interaction replays it audibly).
+        // settings, no scrolling, no toggles. Play an instant confirmation clack
+        // right as they enter so the opening starts with sound!
         const enter = () => {
-            // A genuine user gesture — prime the audio context so the
-            // typewriter SFX unlocks reliably on this launch.
-            primeAudio();
+            // A genuine user gesture — prime the audio context and play an
+            // immediate confirmation tick so the sound starts instantly!
+            primeAudio(() => {
+                const win = window as any;
+                win.__rkPlayTick?.(0.4);
+            });
             dismiss();
         };
         el.addEventListener('click', enter, { once: true });
