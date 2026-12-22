@@ -100,7 +100,7 @@
             // immediate confirmation tick so the sound starts instantly!
             primeAudio(() => {
                 const win = window as any;
-                win.__rkPlayTick?.(0.025);
+                win.__rkPlayTick?.(0.045);
             });
             dismiss();
         };
@@ -173,10 +173,11 @@
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(260, now);
+            osc.frequency.exponentialRampToValueAtTime(100, now + 0.015);
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.025, now + 0.005);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+            gain.gain.linearRampToValueAtTime(0.045, now + 0.006);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
@@ -271,7 +272,7 @@
                 // is confirmed running (the old fixed 80ms timer raced the async
                 // resume and got silently dropped, forcing repeated toggling).
                 primeAudio(() => {
-                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.022);
+                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.04);
                 });
             } else {
                 try {
@@ -364,9 +365,9 @@
             filter.type = 'lowpass';
             filter.frequency.setValueAtTime(500, now);
 
-            // Minimal-vibration default: 0.02 ≈ −34 dBFS. Barely-there
-            // pulses; continuous typing never grates.
-            const peak = Math.max(0.004, Math.min(0.06, peakGain ?? 0.02));
+            // Vibration sweet-spot: 0.035 ≈ −29 dBFS. Low thump, felt not
+            // heard harshly — a gentle pulse under each keystroke.
+            const peak = Math.max(0.004, Math.min(0.10, peakGain ?? 0.035));
             gain.gain.setValueAtTime(0.0001, now);
             gain.gain.linearRampToValueAtTime(peak, now + 0.008);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
@@ -402,7 +403,7 @@
                 if (nowMs - lastTickMs < 110) return;
                 lastTickMs = nowMs;
                 acc = 0;
-                (win as any).__rkPlayTick?.(0.01);
+                (win as any).__rkPlayTick?.(0.018);
             },
             { passive: true }
         );
