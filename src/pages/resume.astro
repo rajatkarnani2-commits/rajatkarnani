@@ -48,7 +48,7 @@ const topCerts = certifications.slice(0, 10);
         <article
             id="resume-sheet"
             data-no-type
-            class="bg-white text-neutral-900 border-2 border-base-900 p-7 sm:p-10 md:p-12 flex flex-col gap-7 font-mono shadow-[0_18px_60px_rgba(0,0,0,0.5)] print:shadow-none print:border-0 print:p-0"
+            class="bg-white text-neutral-900 border-2 border-base-900 p-7 sm:p-10 md:p-12 flex flex-col gap-8 font-mono shadow-[0_18px_60px_rgba(0,0,0,0.5)] print:shadow-none print:border-0 print:p-0"
         >
             <!-- Header -->
             <header class="border-b-2 border-neutral-900 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -65,12 +65,12 @@ const topCerts = certifications.slice(0, 10);
                         <h2 class="font-grunge text-48 sm:text-64 leading-none tracking-wider text-neutral-900 uppercase">
                             {profile.name}
                         </h2>
-                        <p class="text-12 uppercase tracking-widest text-neutral-700 mt-1.5 leading-snug">
+                        <p class="text-sm sm:text-base uppercase tracking-widest text-neutral-700 mt-2 leading-snug">
                             AI &amp; Technology Builder · Data &amp; Analytics Explorer · Digital Creator
                         </p>
                     </div>
                 </div>
-                <div class="text-12 text-neutral-700 sm:text-right flex flex-col gap-0.5 leading-snug shrink-0">
+                <div class="text-sm sm:text-base text-neutral-700 sm:text-right flex flex-col gap-1 leading-relaxed shrink-0">
                     <span>{profile.location}</span>
                     <a href={`mailto:${profile.email}`} class="underline text-neutral-900">{profile.email}</a>
                     <span>linkedin.com/in/rajat-karnani-056569359</span>
@@ -79,61 +79,61 @@ const topCerts = certifications.slice(0, 10);
             </header>
 
             <!-- Summary -->
-            <section class="flex flex-col gap-2">
-                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Profile</h3>
-                <p class="text-12 leading-relaxed text-neutral-800">
+            <section class="flex flex-col gap-2.5">
+                <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1.5">Profile</h3>
+                <p class="text-sm sm:text-base leading-relaxed text-neutral-800">
                     B.Com (Hons) student at The Bhawanipur Education Society College (2025–2029) and IAI Student Member (ACET: 71) who builds software products, data workflows, and digital media by combining analytical rigor with 150+ AI tools. Shipped 18 web apps, Android APKs, PWAs, games, and design projects; backed by 37 certifications and 50 LinkedIn-verified skills. Open to AI development, web/mobile, data &amp; market research internships and collaborations (not currently seeking actuarial roles).
                 </p>
             </section>
 
             <!-- Experience -->
-            <section class="flex flex-col gap-3">
-                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Experience</h3>
+            <section class="flex flex-col gap-3.5">
+                <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1.5">Experience</h3>
                 {experience.map((exp) => (
-                    <div class="flex flex-col gap-1">
+                    <div class="flex flex-col gap-1.5">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
-                            <span class="text-12 font-bold text-neutral-900">{exp.title} — {exp.place}</span>
-                            <span class="text-12 text-neutral-600">{exp.period}</span>
+                            <span class="text-sm sm:text-base font-bold text-neutral-900">{exp.title} — {exp.place}</span>
+                            <span class="text-sm sm:text-base text-neutral-600">{exp.period}</span>
                         </div>
-                        <p class="text-12 leading-relaxed text-neutral-800">{exp.text}</p>
+                        <p class="text-sm sm:text-base leading-relaxed text-neutral-800">{exp.text}</p>
                     </div>
                 ))}
             </section>
 
             <!-- Featured Projects -->
-            <section class="flex flex-col gap-3">
-                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Selected Projects (18 Total)</h3>
-                <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+            <section class="flex flex-col gap-3.5">
+                <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1.5">Selected Projects (18 Total)</h3>
+                <div class="grid sm:grid-cols-2 gap-x-8 gap-y-3.5">
                     {featuredWorks.map((w) => (
-                        <div class="flex flex-col gap-0.5">
+                        <div class="flex flex-col gap-1">
                             <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-12 font-bold text-neutral-900">{w.data.title}</span>
-                                <span class="text-12 text-neutral-600 shrink-0">{w.data.period}</span>
+                                <span class="text-sm sm:text-base font-bold text-neutral-900">{w.data.title}</span>
+                                <span class="text-sm sm:text-base text-neutral-600 shrink-0">{w.data.period}</span>
                             </div>
-                            <p class="text-12 text-neutral-700 leading-snug">{w.data.services}</p>
+                            <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">{w.data.services}</p>
                         </div>
                     ))}
                 </div>
             </section>
 
             <!-- Education -->
-            <section class="flex flex-col gap-3">
-                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Education</h3>
+            <section class="flex flex-col gap-3.5">
+                <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1.5">Education</h3>
                 {education.map((edu) => (
-                    <div class="flex flex-col gap-0.5">
+                    <div class="flex flex-col gap-1">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
-                            <span class="text-12 font-bold text-neutral-900">{edu.title}</span>
-                            <span class="text-12 text-neutral-600">{edu.period}</span>
+                            <span class="text-sm sm:text-base font-bold text-neutral-900">{edu.title}</span>
+                            <span class="text-sm sm:text-base text-neutral-600">{edu.period}</span>
                         </div>
-                        <span class="text-12 text-neutral-700">{edu.place}</span>
+                        <span class="text-sm sm:text-base text-neutral-700">{edu.place}</span>
                     </div>
                 ))}
             </section>
 
             <!-- Skills -->
-            <section class="flex flex-col gap-2">
-                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Core Skills (50 LinkedIn-Verified)</h3>
-                <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-12 leading-snug text-neutral-800">
+            <section class="flex flex-col gap-2.5">
+                <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1.5">Core Skills (50 LinkedIn-Verified)</h3>
+                <div class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm sm:text-base leading-relaxed text-neutral-800">
                     {skillGroups.map((g) => (
                         <p><strong class="text-neutral-900">{g.label}:</strong> {g.skills.slice(0, 6).join(', ')}</p>
                     ))}
@@ -141,25 +141,25 @@ const topCerts = certifications.slice(0, 10);
             </section>
 
             <!-- Certifications -->
-            <section class="flex flex-col gap-2">
-                <h3 class="text-12 font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1">Highlights — Certifications ({certifications.length} Total)</h3>
-                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-12 text-neutral-800 list-disc list-inside">
+            <section class="flex flex-col gap-2.5">
+                <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.2em] border-b border-neutral-300 pb-1.5">Highlights — Certifications ({certifications.length} Total)</h3>
+                <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-1.5 text-sm sm:text-base text-neutral-800 list-disc list-inside">
                     {topCerts.map((c) => (
-                        <li class="leading-snug">{c.name} ({c.issuer}, {c.date})</li>
+                        <li class="leading-relaxed">{c.name} ({c.issuer}, {c.date})</li>
                     ))}
                 </ul>
             </section>
 
             <!-- Portfolio URL & Scannable QR footer -->
-            <footer class="border-t-2 border-neutral-900 pt-3 flex items-center justify-between gap-4 mt-1">
-                <div class="flex flex-col gap-0.5 text-12 text-neutral-700 leading-snug">
+            <footer class="border-t-2 border-neutral-900 pt-4 flex items-center justify-between gap-4 mt-2">
+                <div class="flex flex-col gap-1 text-sm sm:text-base text-neutral-700 leading-relaxed">
                     <span class="font-bold uppercase tracking-widest text-neutral-900">Scan for Interactive Portfolio, 18 Projects &amp; 37 Verified Certs</span>
                     <a href="https://rajatkarnani2-commits.github.io/rajatkarnani/" class="underline text-neutral-900">
                         https://rajatkarnani2-commits.github.io/rajatkarnani/
                     </a>
                 </div>
                 <div class="p-1 border border-neutral-900 bg-white shrink-0">
-                    <Image src={qrSvg} alt="QR code to Rajat Karnani portfolio" class="w-12 h-12 sm:w-14 sm:h-14 block" loading="eager" />
+                    <Image src={qrSvg} alt="QR code to Rajat Karnani portfolio" class="w-14 h-14 sm:w-16 sm:h-16 block" loading="eager" />
                 </div>
             </footer>
         </article>
@@ -243,11 +243,11 @@ const topCerts = certifications.slice(0, 10);
         #resume-sheet span,
         #resume-sheet li,
         #resume-sheet a {
-            font-size: 9.2px !important;
-            line-height: 1.38 !important;
+            font-size: 10px !important;
+            line-height: 1.45 !important;
         }
         #resume-sheet h3 {
-            font-size: 9.5px !important;
+            font-size: 10.5px !important;
             padding-bottom: 2px !important;
             margin-bottom: 1px !important;
         }
