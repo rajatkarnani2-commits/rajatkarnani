@@ -207,31 +207,31 @@ const topCerts = certifications.slice(0, 4);
         #resume-sheet {
             border: 0 !important;
             box-shadow: none !important;
-            padding: 7mm 9mm !important;
-            gap: 4px !important;
+            padding: 6mm 8mm !important;
+            gap: 5px !important;
             width: 210mm !important;
         }
         #resume-sheet footer {
             display: flex !important;
-            padding-top: 5px !important;
+            padding-top: 6px !important;
             break-inside: avoid;
         }
         #resume-sheet footer img {
-            width: 40px !important;
-            height: 40px !important;
+            width: 44px !important;
+            height: 44px !important;
         }
         #resume-sheet header {
-            padding-bottom: 6px !important;
+            padding-bottom: 7px !important;
             flex-direction: row !important;
             align-items: center !important;
-            gap: 10px !important;
+            gap: 12px !important;
         }
         #resume-sheet header img {
-            width: 64px !important;
-            height: 64px !important;
+            width: 90px !important;
+            height: 90px !important;
         }
         #resume-sheet header h2 {
-            font-size: 26px !important;
+            font-size: 28px !important;
             line-height: 0.95 !important;
             white-space: nowrap !important;
         }
@@ -239,7 +239,7 @@ const topCerts = certifications.slice(0, 4);
             flex-wrap: nowrap !important;
         }
         #resume-sheet section {
-            gap: 3px !important;
+            gap: 4px !important;
             break-inside: avoid;
         }
         #resume-sheet p,
@@ -257,7 +257,11 @@ const topCerts = certifications.slice(0, 4);
         #resume-sheet .grid {
             display: grid !important;
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 3px 12px !important;
+            gap: 4px 14px !important;
+        }
+        /* Hide projects 9-18 in print to fit one A4 page */
+        #resume-sheet .grid > div:nth-child(n+9) {
+            display: none !important;
         }
     }
 </style>
