@@ -262,32 +262,46 @@ const topCerts = certifications.slice(0, 6);
     }
 </style>
 
-<script src="https://unpkg.com/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js" is:inline></script>
-<script>
+<script src="/html2pdf.bundle.min.js"></script>
+<script define:vars={{}} is:inline>
     document.addEventListener('astro:page-load', () => {
         const btn = document.getElementById('dl-pdf');
         const sheet = document.getElementById('resume-sheet');
         if (!btn || !sheet) return;
         btn.addEventListener('click', () => {
-            const originalBorder = sheet.style.border;
-            const originalShadow = sheet.style.boxShadow;
-            const originalPadding = sheet.style.padding;
-            // Temporarily remove screen-only styles for clean PDF capture
+            if (typeof html2pdf === 'undefined') {
+                alert('PDF library still loading — try again in 2 seconds.');
+                return;
+            }
+            const origBorder = sheet.style.border;
+            const origShadow = sheet.style.boxShadow;
+            const origPadding = sheet.style.padding;
+            btn.textContent = 'Generating...';
+            btn.disabled = true;
             sheet.style.border = 'none';
             sheet.style.boxShadow = 'none';
             sheet.style.padding = '7mm 9mm';
             html2pdf().set({
                 margin: [0, 0, 0, 0],
                 filename: 'Rajat-Karnani-Resume.pdf',
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0, scrollX: 0 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['avoid-all', 'css'] },
+                pagebreak: { mode: ['css', 'avoid-all'] },
             }).from(sheet).save().then(() => {
-                // Restore screen styles
-                sheet.style.border = originalBorder;
-                sheet.style.boxShadow = originalShadow;
-                sheet.style.padding = originalPadding;
+                btn.textContent = 'Download PDF ↓';
+                btn.disabled = false;
+                sheet.style.border = origBorder;
+                sheet.style.boxShadow = origShadow;
+                sheet.style.padding = origPadding;
+            }).catch((err) => {
+                console.error('PDF generation failed:', err);
+                btn.textContent = 'Download PDF ↓';
+                btn.disabled = false;
+                sheet.style.border = origBorder;
+                sheet.style.boxShadow = origShadow;
+                sheet.style.padding = origPadding;
+                alert('PDF download failed. Please try again or use Ctrl+P → Save as PDF.');
             });
         });
     });
