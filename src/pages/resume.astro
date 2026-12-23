@@ -11,7 +11,7 @@ import { getCollection } from "astro:content";
 const featuredWorks = (await getCollection("works", ({ data }) => !data.isDraft && data.isFeatured))
     .sort((a, b) => a.data.order - b.data.order);
 
-const topCerts = certifications.slice(0, 10);
+const topCerts = certifications.slice(0, 6);
 ---
 
 <Layout
@@ -29,7 +29,7 @@ const topCerts = certifications.slice(0, 10);
             </div>
             <div class="flex flex-wrap gap-3">
                 <button
-                    onclick="window.print()"
+                    id="dl-pdf"
                     class="font-grunge px-6 py-2.5 border-2 border-base-900 bg-base-900 text-base-100 hover:bg-transparent hover:text-base-900 text-24 uppercase tracking-wider leading-none transition-colors cursor-pointer"
                 >
                     Download PDF ↓
@@ -246,11 +246,11 @@ const topCerts = certifications.slice(0, 10);
         #resume-sheet span,
         #resume-sheet li,
         #resume-sheet a {
-            font-size: 8.2px !important;
-            line-height: 1.35 !important;
+            font-size: 9px !important;
+            line-height: 1.4 !important;
         }
         #resume-sheet h3 {
-            font-size: 9px !important;
+            font-size: 9.5px !important;
             padding-bottom: 1px !important;
             margin-bottom: 0 !important;
         }
@@ -261,3 +261,34 @@ const topCerts = certifications.slice(0, 10);
         }
     }
 </style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const btn = document.getElementById('dl-pdf');
+        const sheet = document.getElementById('resume-sheet');
+        if (!btn || !sheet) return;
+        btn.addEventListener('click', () => {
+            const originalBorder = sheet.style.border;
+            const originalShadow = sheet.style.boxShadow;
+            const originalPadding = sheet.style.padding;
+            // Temporarily remove screen-only styles for clean PDF capture
+            sheet.style.border = 'none';
+            sheet.style.boxShadow = 'none';
+            sheet.style.padding = '7mm 9mm';
+            html2pdf().set({
+                margin: [0, 0, 0, 0],
+                filename: 'Rajat-Karnani-Resume.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css'] },
+            }).from(sheet).save().then(() => {
+                // Restore screen styles
+                sheet.style.border = originalBorder;
+                sheet.style.boxShadow = originalShadow;
+                sheet.style.padding = originalPadding;
+            });
+        });
+    });
+</script>
