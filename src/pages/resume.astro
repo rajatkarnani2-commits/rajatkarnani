@@ -263,19 +263,20 @@ const topCerts = certifications.slice(0, 6);
 </style>
 
 <script src="/html2pdf.bundle.min.js" is:inline></script>
-<script define:vars={{}} is:inline>
-    document.addEventListener('astro:page-load', () => {
-        const btn = document.getElementById('dl-pdf');
-        const sheet = document.getElementById('resume-sheet');
+<script is:inline>
+    (function() {
+        var btn = document.getElementById('dl-pdf');
+        var sheet = document.getElementById('resume-sheet');
         if (!btn || !sheet) return;
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', function() {
             if (typeof html2pdf === 'undefined') {
-                alert('PDF library still loading — try again in 2 seconds.');
+                // Library not loaded yet - fall back to native print
+                window.print();
                 return;
             }
-            const origBorder = sheet.style.border;
-            const origShadow = sheet.style.boxShadow;
-            const origPadding = sheet.style.padding;
+            var origBorder = sheet.style.border;
+            var origShadow = sheet.style.boxShadow;
+            var origPadding = sheet.style.padding;
             btn.textContent = 'Generating...';
             btn.disabled = true;
             sheet.style.border = 'none';
@@ -285,24 +286,24 @@ const topCerts = certifications.slice(0, 6);
                 margin: [0, 0, 0, 0],
                 filename: 'Rajat-Karnani-Resume.pdf',
                 image: { type: 'jpeg', quality: 0.95 },
-                html2canvas: { scale: 2, useCORS: true, scrollY: 0, scrollX: 0 },
+                html2canvas: { scale: 1.5, useCORS: true, scrollY: 0, scrollX: 0, windowWidth: 794 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['css', 'avoid-all'] },
-            }).from(sheet).save().then(() => {
-                btn.textContent = 'Download PDF ↓';
+                pagebreak: { mode: ['css', 'avoid-all'] }
+            }).from(sheet).save().then(function() {
+                btn.textContent = 'Download PDF \u2193';
                 btn.disabled = false;
                 sheet.style.border = origBorder;
                 sheet.style.boxShadow = origShadow;
                 sheet.style.padding = origPadding;
-            }).catch((err) => {
-                console.error('PDF generation failed:', err);
-                btn.textContent = 'Download PDF ↓';
+            }).catch(function(err) {
+                console.error('PDF failed:', err);
+                btn.textContent = 'Download PDF \u2193';
                 btn.disabled = false;
                 sheet.style.border = origBorder;
                 sheet.style.boxShadow = origShadow;
                 sheet.style.padding = origPadding;
-                alert('PDF download failed. Please try again or use Ctrl+P → Save as PDF.');
+                window.print();
             });
         });
-    });
+    })();
 </script>
