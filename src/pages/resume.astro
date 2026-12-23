@@ -62,7 +62,7 @@ const topCerts = certifications.slice(0, 10);
                         />
                     </div>
                     <div>
-                        <h2 class="font-grunge text-48 sm:text-64 leading-none tracking-wider text-neutral-900 uppercase">
+                        <h2 class="font-grunge text-40 sm:text-56 leading-none tracking-wider text-neutral-900 uppercase whitespace-nowrap">
                             {profile.name}
                         </h2>
                         <p class="text-sm sm:text-base uppercase tracking-widest text-neutral-700 mt-2 leading-snug">
@@ -208,32 +208,36 @@ const topCerts = certifications.slice(0, 10);
         #resume-sheet {
             border: 0 !important;
             box-shadow: none !important;
-            padding: 1.5mm !important;
-            gap: 8px !important;
+            padding: 2mm !important;
+            gap: 6px !important;
             max-width: 100% !important;
             width: 100% !important;
         }
         #resume-sheet footer {
             display: flex !important;
-            padding-top: 8px !important;
+            padding-top: 6px !important;
             break-inside: avoid;
         }
         #resume-sheet footer img {
-            width: 48px !important;
-            height: 48px !important;
+            width: 42px !important;
+            height: 42px !important;
         }
         #resume-sheet header {
-            padding-bottom: 10px !important;
+            padding-bottom: 8px !important;
             flex-direction: row !important;
             align-items: center !important;
         }
         #resume-sheet header img {
-            width: 68px !important;
-            height: 68px !important;
+            width: 58px !important;
+            height: 58px !important;
         }
         #resume-sheet header h2 {
-            font-size: 36px !important;
+            font-size: 32px !important;
             line-height: 0.95 !important;
+            white-space: nowrap !important;
+        }
+        #resume-sheet header {
+            flex-wrap: nowrap !important;
         }
         #resume-sheet section {
             gap: 4px !important;
