@@ -100,7 +100,7 @@
             // immediate confirmation tick so the sound starts instantly!
             primeAudio(() => {
                 const win = window as any;
-                win.__rkPlayTick?.(0.10);
+                win.__rkPlayTick?.(0.09);
             });
             dismiss();
         };
@@ -169,19 +169,18 @@
         try {
             const ctx = win.__rkAudioCtx;
             if (!ctx || ctx.state !== 'running') return;
-            if ('vibrate' in navigator) navigator.vibrate(50);
             const now = ctx.currentTime;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(55, now);
+            osc.frequency.setValueAtTime(3400 + Math.random() * 300, now);
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.10, now + 0.006);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+            gain.gain.linearRampToValueAtTime(0.09, now + 0.001);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.13);
+            osc.stop(now + 0.025);
             osc.onended = () => {
                 try {
                     osc.disconnect();
@@ -272,7 +271,7 @@
                 // is confirmed running (the old fixed 80ms timer raced the async
                 // resume and got silently dropped, forcing repeated toggling).
                 primeAudio(() => {
-                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.08);
+                    if (win.__rkSfxEnabled) win.__rkPlayTick?.(0.07);
                 });
             } else {
                 try {
@@ -344,15 +343,6 @@
         const win = window as any;
         if (!win.__rkSfxEnabled) return;
         try {
-            // Hardware haptic: phone vibration motor — felt, not heard.
-            // This is what makes typing "feel" like real keystrokes on mobile.
-            if ('vibrate' in navigator) {
-                const nowMs = performance.now();
-                if (!win.__rkLastVibMs || nowMs - win.__rkLastVibMs >= 50) {
-                    win.__rkLastVibMs = nowMs;
-                    navigator.vibrate(35);
-                }
-            }
             const ctx = win.__rkAudioCtx;
             if (!ctx || ctx.state !== 'running') return;
             const nowMs = performance.now();
@@ -361,29 +351,24 @@
 
             const now = ctx.currentTime;
             const osc = ctx.createOscillator();
-            const filter = ctx.createBiquadFilter();
             const gain = ctx.createGain();
 
-            // Sub-bass thump: 45 Hz is felt through the phone speaker body
-            // more than heard — a physical "bump" per keystroke, not a click.
+            // Real keyboard-click: 3200 Hz sine, fast 1ms attack, short
+            // 12ms decay. Both laptop and phone speakers reproduce this
+            // cleanly — it sounds like a keypress, not a hum or thump.
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(45 + Math.random() * 8, now);
+            osc.frequency.setValueAtTime(3200 + Math.random() * 400, now);
 
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(200, now);
-
-            // 0.08 compensates for sub-bass being less audible; the phone
-            // body vibrates, not just the ear hears.
-            const peak = Math.max(0.01, Math.min(0.15, peakGain ?? 0.08));
+            // 0.06 = audible click, not painful. ~24 dBFS.
+            const peak = Math.max(0.02, Math.min(0.12, peakGain ?? 0.06));
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(peak, now + 0.006);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+            gain.gain.linearRampToValueAtTime(peak, now + 0.001);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.013);
 
-            osc.connect(filter);
-            filter.connect(gain);
+            osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.075);
+            osc.stop(now + 0.015);
         } catch {}
     };
 
@@ -410,7 +395,7 @@
                 if (nowMs - lastTickMs < 110) return;
                 lastTickMs = nowMs;
                 acc = 0;
-                (win as any).__rkPlayTick?.(0.05);
+                (win as any).__rkPlayTick?.(0.04);
             },
             { passive: true }
         );
