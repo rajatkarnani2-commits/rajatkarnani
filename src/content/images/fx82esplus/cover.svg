@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#0d0c0c"/>
+  <rect x="18" y="18" width="564" height="564" fill="none" stroke="#e5e5e5" stroke-width="2" stroke-opacity="0.28"/>
+  <text x="38" y="64" font-family="monospace" font-size="14" font-weight="700" fill="#a3a3a3" letter-spacing="3">RK // 19</text>
+  <text x="562" y="64" font-family="monospace" font-size="13" fill="#e5e5e5" text-anchor="end" letter-spacing="2">WEB APP · PWA</text>
+  <line x1="38" y1="84" x2="562" y2="84" stroke="#e5e5e5" stroke-opacity="0.2" stroke-width="1"/>
+  <!-- Calculator body -->
+  <g transform="translate(120, 128)">
+    <rect width="360" height="340" rx="14" fill="#1a1820" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5"/>
+    <!-- Display area -->
+    <rect x="20" y="16" width="320" height="80" rx="6" fill="#0f0e14" stroke="#3f3f46" stroke-width="1"/>
+    <text x="28" y="38" font-family="monospace" font-size="10" fill="#4ade80" letter-spacing="1">M  ST  d  R</text>
+    <text x="308" y="38" font-family="monospace" font-size="10" fill="#4ade80" text-anchor="end">SHIFT</text>
+    <!-- LCD reading -->
+    <text x="180" y="78" font-family="monospace" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle" letter-spacing="2">1234.5678</text>
+    <!-- Function keys row -->
+    <g font-family="monospace" font-size="9" fill="#d4d4d8" text-anchor="middle">
+      <rect x="20" y="112" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="47" y="130">MODE</text>
+      <rect x="82" y="112" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="109" y="130">SETUP</text>
+      <rect x="144" y="112" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="171" y="130">STAT</text>
+      <rect x="206" y="112" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="233" y="130">TABLE</text>
+      <rect x="268" y="112" width="72" height="28" rx="4" fill="#dc2626"/>
+      <text x="304" y="130" fill="#ffffff">DEL</text>
+    </g>
+    <!-- Number grid -->
+    <g font-family="monospace" font-size="11" fill="#e5e7eb" text-anchor="middle">
+      <rect x="20" y="154" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="47" y="172">7</text>
+      <rect x="82" y="154" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="109" y="172">8</text>
+      <rect x="144" y="154" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="171" y="172">9</text>
+      <rect x="206" y="154" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="233" y="172">/</text>
+      <rect x="268" y="154" width="72" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="304" y="172">x²</text>
+
+      <rect x="20" y="190" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="47" y="208">4</text>
+      <rect x="82" y="190" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="109" y="208">5</text>
+      <rect x="144" y="190" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="171" y="208">6</text>
+      <rect x="206" y="190" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="233" y="208">×</text>
+      <rect x="268" y="190" width="72" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="304" y="208">ln</text>
+
+      <rect x="20" y="226" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="47" y="244">1</text>
+      <rect x="82" y="226" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="109" y="244">2</text>
+      <rect x="144" y="226" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="171" y="244">3</text>
+      <rect x="206" y="226" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="233" y="244">−</text>
+      <rect x="268" y="226" width="72" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="304" y="244">log</text>
+
+      <rect x="20" y="262" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="47" y="280">0</text>
+      <rect x="82" y="262" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="109" y="280">.</text>
+      <rect x="144" y="262" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="171" y="280">+/-</text>
+      <rect x="206" y="262" width="54" height="28" rx="4" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="233" y="280">+</text>
+      <rect x="268" y="262" width="72" height="28" rx="4" fill="#f59e0b"/>
+      <text x="304" y="280" fill="#1f1d2a" font-weight="700">=</text>
+    </g>
+    <!-- SHIFT/ALPHA indicators -->
+    <g font-family="monospace" font-size="8" fill="#9ca3af">
+      <rect x="20" y="302" width="54" height="18" rx="3" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="47" y="314">SHIFT</text>
+      <rect x="82" y="302" width="54" height="18" rx="3" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="109" y="314">ALPHA</text>
+      <rect x="268" y="302" width="72" height="18" rx="3" fill="#1f1d2a" stroke="#52525b" stroke-width="1"/>
+      <text x="304" y="314">Pol / Rec</text>
+    </g>
+  </g>
+  <line x1="38" y1="490" x2="562" y2="490" stroke="#e5e5e5" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="38" y="534" font-family="monospace" font-size="22" font-weight="700" fill="#f5f5f5" letter-spacing="1">FX-82ES PLUS</text>
+  <text x="38" y="564" font-family="monospace" font-size="12" fill="#9ca3af" letter-spacing="2">RAJAT KARNANI · ARCHIVE 2026</text>
+  <rect x="514" y="520" width="48" height="48" fill="none" stroke="#f5f5f5" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M526 556 L550 532 M550 532 L534 532 M550 532 L550 548" stroke="#f5f5f5" stroke-width="2.5" fill="none"/>
+</svg>
