@@ -10,7 +10,7 @@ featuredImage: "./images/fx82esplus/cover.svg"
 liveSite: "https://fx82esplus.pages.dev/"
 liveLabel: "Play fx-82ES PLUS"
 tags: ["PWA", "HTML5", "CSS3", "JavaScript", "Cloudflare Pages", "Calculator"]
-isFeatured: false
+isFeatured: true
 isDraft: false
 order: 1.5
 description: "Zero-install Casio fx-82ES Plus scientific calculator PWA for actuarial prep. Full MODE/SETUP/STAT regression, TABLE, memory registers, and self-tests. Installable PWA with offline service worker on Cloudflare Pages - no app store, no friction, works anywhere."
