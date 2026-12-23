@@ -109,7 +109,7 @@ const topCerts = certifications.slice(0, 6);
                                 <span class="text-sm sm:text-base font-bold text-neutral-900">{w.data.title}</span>
                                 <span class="text-sm sm:text-base text-neutral-600 shrink-0">{w.data.period}</span>
                             </div>
-                            <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">{w.data.services}</p>
+                            <p class="text-sm sm:text-base text-neutral-700 leading-relaxed print:hidden">{w.data.services}</p>
                         </div>
                     ))}
                 </div>
@@ -262,7 +262,7 @@ const topCerts = certifications.slice(0, 6);
     }
 </style>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://unpkg.com/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js" is:inline></script>
 <script>
     document.addEventListener('astro:page-load', () => {
         const btn = document.getElementById('dl-pdf');
