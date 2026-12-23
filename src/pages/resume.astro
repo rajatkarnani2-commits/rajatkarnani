@@ -57,7 +57,7 @@ const topCerts = certifications.slice(0, 10);
                         <Image
                             src={rajatResume}
                             alt="Rajat Karnani"
-                            class="w-20 h-20 sm:w-24 sm:h-24 object-cover object-top block"
+                            class="w-24 h-24 sm:w-32 sm:h-32 object-cover object-top block"
                             loading="eager"
                         />
                     </div>
@@ -169,7 +169,7 @@ const topCerts = certifications.slice(0, 10);
 <style>
     @page {
         size: A4 portrait;
-        margin: 8mm 10mm;
+        margin: 0;
     }
     @media print {
         :global(html),
@@ -208,10 +208,11 @@ const topCerts = certifications.slice(0, 10);
         #resume-sheet {
             border: 0 !important;
             box-shadow: none !important;
-            padding: 2mm !important;
-            gap: 6px !important;
-            max-width: 100% !important;
-            width: 100% !important;
+            padding: 8mm 10mm !important;
+            gap: 5px !important;
+            width: 210mm !important;
+            height: 297mm !important;
+            overflow: hidden;
         }
         #resume-sheet footer {
             display: flex !important;
@@ -228,8 +229,8 @@ const topCerts = certifications.slice(0, 10);
             align-items: center !important;
         }
         #resume-sheet header img {
-            width: 58px !important;
-            height: 58px !important;
+            width: 80px !important;
+            height: 80px !important;
         }
         #resume-sheet header h2 {
             font-size: 32px !important;
